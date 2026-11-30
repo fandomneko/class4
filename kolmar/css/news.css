@@ -278,7 +278,7 @@
 .press-list { margin-top: 26px; border-top: 1px solid var(--blue-line); }
 .press-list a {
     display: grid;
-    grid-template-columns: 100px 1fr 130px 24px;
+    grid-template-columns: minmax(0, 1fr) 130px 24px;
     align-items: center;
     gap: 16px;
     min-height: 76px;
@@ -286,7 +286,7 @@
     color: var(--navy-esg-text);
 }
 .press-list-category { color: var(--blue-arrow-ir); font-size: 16px; font-weight: 700; letter-spacing: .08em; }
-.press-list strong { font-size: 16px; font-weight: 600; }
+.press-list strong { min-width: 0; overflow: hidden; font-size: 16px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
 .press-list time { color: var(--gray-text); font-size: 16px; text-align: right; }
 .press-list a > b { color: var(--blue-arrow-ir); text-align: right; }
 .press-list a:hover strong,
