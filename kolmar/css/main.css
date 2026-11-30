@@ -472,7 +472,11 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 .footer-logo { white-space: nowrap; color: var(--blue-logo); font-size: 20px; font-weight: 800; }
 .footer-info { color: var(--gray-info); font-size: 16px; line-height: 1.7; }
 .footer-sns { display: flex; gap: 10px; margin-left: auto; }
-.footer-sns a { display: flex; align-items: center; justify-content: center; width: 25px; height: 25px; border: 1px solid var(--gray-sns); border-radius: 50%; font-size: 12px; }
+.footer-sns a { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid var(--gray-sns); border-radius: 50%; color: var(--gray-info); transition: color .2s ease, background-color .2s ease, border-color .2s ease; }
+.footer-sns a:hover { color: #fff; background: var(--blue-logo); border-color: var(--blue-logo); }
+.footer-sns svg { display: block; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.footer-sns .sns-icon-dot,
+.footer-sns .sns-icon-fill { fill: currentColor; stroke: none; }
 
 /* 반응형 */
 @media (max-width: 900px) {
