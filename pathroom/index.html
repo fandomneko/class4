@@ -42,7 +42,7 @@ p{margin:0}
 .feature-info h2{margin:4.8rem 0;color:var(--yellow);font-size:6.4rem}
 .feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:3rem}
 .feature-card{min-height:18.4rem;padding:1.8rem 1rem;border-radius:2.3rem;background:var(--yellow);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink)}
-.feature-icon{width:8.4rem;height:8.4rem;margin-bottom:.8rem;display:grid;place-items:center;color:var(--navy);font-size:4rem;font-weight:800;border:2px solid var(--navy);border-radius:50%}.feature-card:nth-child(2) .feature-icon{font-size:2.4rem}
+.feature-icon{width:8.4rem;height:8.4rem;margin-bottom:.8rem;display:block;object-fit:contain;border:0;border-radius:0}.feature-card:nth-child(2) .feature-icon{font-size:2.4rem}
 .feature-card strong{font-size:3rem;line-height:1.35}.feature-card span{font-size:1.8rem;font-weight:400}
 /* 04. 사이즈와 급여 */
 .size-story{padding:5.5rem 0 0;background:var(--yellow)}
@@ -105,7 +105,7 @@ p{margin:0}
  .concern{padding-top:9rem}.concern h2{font-size:4.2rem}.concern .sub{font-size:1.6rem;padding:0 2rem}
  .concern-cards{gap:.8rem;margin:5rem 2rem 0}.concern-card{min-height:11rem;padding:1rem;border-radius:1.2rem}.concern-card strong{font-size:1.6rem}.concern-card span{font-size:1rem}
  .concern-photo{height:auto;margin-top:5rem}
- .feature-info{padding:7rem 2rem 3rem;border-radius:4rem 4rem 0 0}.feature-info h2{font-size:4.4rem}.feature-info h3{font-size:2.6rem}.feature-grid{gap:1rem}.feature-card{min-height:14rem;border-radius:1.5rem}.feature-icon{width:6rem;height:6rem;font-size:3rem}.feature-card:nth-child(2) .feature-icon{font-size:1.8rem}.feature-card strong{font-size:2rem}.feature-card span{font-size:1.3rem}
+ .feature-info{padding:7rem 2rem 3rem;border-radius:4rem 4rem 0 0}.feature-info h2{font-size:4.4rem}.feature-info h3{font-size:2.6rem}.feature-grid{gap:1rem}.feature-card{min-height:14rem;border-radius:1.5rem}.feature-icon{width:6rem;height:6rem;object-fit:contain}.feature-card:nth-child(2) .feature-icon{font-size:1.8rem}.feature-card strong{font-size:2rem}.feature-card span{font-size:1.3rem}
  .size-story{padding-top:3rem}.size-caption{padding:4rem 2rem;font-size:2.2rem}.product-visual{height:auto;padding:0 1.8rem}.product-visual video{height:auto;aspect-ratio:815/377;object-fit:cover}
  .nosework{padding:7rem 2.5rem}.nosework h2{font-size:3.6rem}.step-head{gap:1.5rem}.step-num{flex-basis:7rem;height:5rem;font-size:2.8rem}.step strong{font-size:2.4rem}.step p{font-size:1.7rem}
  .ingredients{padding:9rem 2.5rem}.ingredients h2{font-size:4rem}.ingredients .emphasis{font-size:2.2rem}
@@ -144,10 +144,10 @@ p{margin:0}
     <p class="sub">소프트 타입의 육류 트릿으로 즐거운 간식 시간을 준비하세요.</p>
     <h2>믹스드 트릿 저키를<br>부담없이 급여해보세요!</h2>
     <div class="feature-grid">
-      <div class="feature-card"><span class="feature-icon">⌁</span><strong>SOFT TYPE</strong><span>쫄깃한 소프트 타입</span></div>
-      <div class="feature-card"><span class="feature-icon">1kg</span><strong>1 kg</strong><span>넉넉하게 즐기는 대용량</span></div>
-      <div class="feature-card"><span class="feature-icon">⌕</span><strong>NOSE WORK</strong><span>노즈워크에 활용 가능</span></div>
-      <div class="feature-card"><span class="feature-icon">✳</span><strong>FRESH CHICKEN</strong><span>신선한 닭고기 사용</span></div>
+      <div class="feature-card"><img class="feature-icon" src="img/soft-bone.png" alt=""><strong>SOFT TYPE</strong><span>쫄깃한 소프트 타입</span></div>
+      <div class="feature-card"><img class="feature-icon" src="img/1kg-weight.png" alt=""><strong>1 kg</strong><span>넉넉하게 즐기는 대용량</span></div>
+      <div class="feature-card"><img class="feature-icon" src="img/nose-work.png" alt=""><strong>NOSE WORK</strong><span>노즈워크에 활용 가능</span></div>
+      <div class="feature-card"><img class="feature-icon" src="img/roast-chicken.png" alt=""><strong>FRESH CHICKEN</strong><span>신선한 닭고기 사용</span></div>
     </div>
   </div>
 </section>
