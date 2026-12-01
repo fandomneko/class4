@@ -20,7 +20,7 @@ img{display:block;max-width:100%}
 .hero-hello{position:relative;font-size:clamp(110px,14vw,200px);line-height:.9;font-weight:900;letter-spacing:-.075em;color:var(--purple);margin:0}
 .hero-hello:before{content:"Hello!";position:absolute;z-index:-1;left:-.2em;top:-.13em;color:rgba(113,70,141,.08)}
 .hero-title{font-size:clamp(52px,8.2vw,128px);line-height:1.1;font-weight:650;letter-spacing:-.055em;margin:8px 0 0}
-.profile{min-height:1080px;padding:112px 0 100px}
+.profile{min-height:1080px;padding:112px 0 100px}.profile .inner{width:calc(100% - 9.375vw);max-width:1740px}
 .profile-grid{display:grid;grid-template-columns:461px minmax(0,1fr);column-gap:clamp(70px,6.93vw,133px);align-items:start;max-width:1740px}
 .profile-left{width:100%;max-width:461px;text-align:left}.profile-photo{height:592px;width:100%;background:linear-gradient(145deg,#f6f3f7,#e9e4ed);display:flex;align-items:center;justify-content:center;overflow:hidden}.profile-photo img{width:100%;height:100%;object-fit:cover}
 .profile-name{margin:28px 0 30px;font-size:48px;font-weight:600;letter-spacing:-.06em}
@@ -32,7 +32,7 @@ img{display:block;max-width:100%}
 .profile-copy h2{font-size:clamp(32px,2.5vw,48px);line-height:1.18;letter-spacing:-.055em;margin:0;font-weight:750}
 .profile-copy h2 em{font-style:normal;color:var(--purple)}
 .profile-desc{font-size:24px;line-height:1.35;font-weight:300;margin:12px 0 170px}
-.profile-details{display:grid;grid-template-columns:160px minmax(0,1fr) minmax(0,1.25fr);gap:clamp(42px,4.43vw,85px);align-items:start;text-align:left;width:calc(100% + 24px);max-width:none;margin-left:-24px}
+.profile-details{display:grid;grid-template-columns:160px 300px minmax(0,1fr);gap:clamp(42px,4.43vw,85px);align-items:start;text-align:left;width:calc(100% + 24px);max-width:none;margin-left:-24px}
 .detail{min-height:483px;position:relative}
 .detail+.detail{border-left:0;padding-left:0}.detail+.detail:before{content:"";position:absolute;left:calc(clamp(42px,4.43vw,85px) / -2);top:0;width:1px;height:483px;background:#777}
 .detail h3{font-size:40px;font-weight:500;margin:0 0 30px;letter-spacing:-.04em;white-space:nowrap}
@@ -75,11 +75,11 @@ img{display:block;max-width:100%}
 .thanks h2 span{display:block;color:var(--purple);font-weight:900}
 footer{padding:24px 5%;display:flex;justify-content:space-between;border-top:1px solid #ddd;font-size:13px;letter-spacing:.06em}
 @media(max-width:1100px){
- .profile{padding:70px 0}.profile-grid{grid-template-columns:320px minmax(0,1fr);column-gap:5%}.profile-left{max-width:320px}.profile-photo{height:420px}.profile-details{grid-template-columns:1fr 1.2fr;gap:25px;width:100%;margin-left:0}.detail:last-child{grid-column:1/-1;border-left:0;border-top:1px solid #777;padding:30px 0 0}.detail+.detail:before{display:none}.detail{min-height:0}.profile-desc{margin-bottom:55px}.detail h3{font-size:30px}
+ .profile{padding:70px 0}.profile .inner{width:calc(100% - 8vw)}.profile-grid{grid-template-columns:320px minmax(0,1fr);column-gap:5%}.profile-left{max-width:320px}.profile-photo{height:420px}.profile-details{grid-template-columns:1fr 1.2fr;gap:25px;width:100%;margin-left:0}.detail:last-child{grid-column:1/-1;border-left:0;border-top:1px solid #777;padding:30px 0 0}.detail+.detail:before{display:none}.detail{min-height:0}.profile-desc{margin-bottom:55px}.detail h3{font-size:30px}
  .ai-section{min-height:0}.timeline{gap:75px;padding-left:105px}.timeline:before{left:24px}.timeline-item:before{left:-105px;width:50px;height:50px}.timeline-item:after{left:-92px;top:13px;width:24px;height:24px}
 }
 @media(max-width:650px){
- .inner{width:calc(100% - 40px)}.profile-grid{grid-template-columns:1fr;gap:45px;justify-items:center}.profile-left{max-width:420px;text-align:center}.profile-copy{padding-top:0;text-align:center}.profile-details{grid-template-columns:1fr 1fr;gap:22px;width:100%;margin:0;text-align:left}.detail+.detail:before{display:none}.detail+.detail{padding-left:20px}.detail:last-child{grid-column:1/-1;border-top:1px solid #777;padding:26px 0 0}.profile-desc{margin:16px 0 45px}.hero{min-height:560px;height:90svh}.hero-hello{font-size:clamp(88px,19vw,130px)}.hero-title{font-size:clamp(43px,9vw,65px)}
+ .inner{width:calc(100% - 40px)}.profile .inner{width:calc(100% - 40px)}.profile-grid{grid-template-columns:1fr;gap:45px;justify-items:center}.profile-left{max-width:420px;text-align:center}.profile-copy{padding-top:0;text-align:center}.profile-details{grid-template-columns:1fr 1fr;gap:22px;width:100%;margin:0;text-align:left}.detail+.detail:before{display:none}.detail+.detail{padding-left:20px}.detail:last-child{grid-column:1/-1;border-top:1px solid #777;padding:26px 0 0}.profile-desc{margin:16px 0 45px}.hero{min-height:560px;height:90svh}.hero-hello{font-size:clamp(88px,19vw,130px)}.hero-title{font-size:clamp(43px,9vw,65px)}
  .profile{padding:60px 0}.profile-grid{grid-template-columns:1fr;gap:45px}.profile-photo{height:auto;aspect-ratio:461/592;max-height:520px}.profile-name{font-size:38px;margin:20px 0}.profile-name span{font-size:19px}.profile-meta{font-size:19px}.email{font-size:18px}
  .profile-copy h2{font-size:30px}.profile-desc{font-size:17px;line-height:1.6;margin:16px 0 45px}.profile-details{grid-template-columns:1fr 1fr;gap:22px}.detail+.detail{padding-left:20px}.detail h3{font-size:22px;white-space:normal;margin-bottom:22px}.interests{display:grid;grid-template-columns:1fr 1fr;gap:20px}.interest-icon{width:50px;height:50px}.cert-list{font-size:16px;line-height:2}.detail:last-child{grid-column:1/-1;padding-top:26px}.software-list{gap:14px}.software{grid-template-columns:40px 1fr;gap:10px}.software-icon{width:40px;height:40px}.dots{gap:6px}.dots i{width:10px;height:10px}.skill-content p{font-size:12px}
  .ai-section{padding:75px 0 100px}.section-ribbon{margin-bottom:85px}.section-ribbon h2{font-size:38px}.timeline{padding-left:55px;gap:55px}.timeline:before{left:12px}.timeline-item:before{left:-55px;width:26px;height:26px;box-shadow:inset 0 0 0 7px rgba(113,70,141,.14)}.timeline-item:after{left:-48px;top:7px;width:12px;height:12px}.timeline-item h3{font-size:20px;margin-bottom:12px}.timeline-item p{font-size:16px;line-height:1.55}
