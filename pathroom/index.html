@@ -75,16 +75,19 @@ p{margin:0}
 .spec-table td{font-weight:400}
 .spec .ingredients-list{margin-top:3rem;padding-top:3rem;border-top:1px solid rgba(255,211,80,.65);font-size:1.6rem;line-height:1.7}
 .spec .ingredients-list h3{margin:0 0 1.4rem;font-size:2rem}
-/* 09 신뢰 */
-.trust{padding:20.6rem 6.6rem 7rem;background:var(--yellow)}
-.trust h2{font-size:5.2rem}
-.trust .sub{margin-top:1.8rem}
-.cert-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:.8rem;margin:5.5rem 0 6.6rem}
-.cert-chips span{padding:.8rem 1.5rem;border:1px solid rgba(26,40,104,.22);border-radius:99px;color:var(--navy);font-size:1.4rem;font-weight:700}
-.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem}
-.cert-card{padding:1.4rem;background:#fff;border-radius:1.8rem}
-.cert-image{position:relative;width:100%;height:20rem;overflow:hidden;border:1px solid #eee;border-radius:.8rem;background:#fff;display:flex;align-items:center;justify-content:center}.cert-image img{width:100%;height:100%;max-width:100%;object-fit:contain;border:0;border-radius:0}
-.cert-card strong{display:block;margin-top:1.2rem;font-size:1.4rem;color:var(--navy)}
+/* 09 신뢰 : Figma 133:148 기준 */
+.trust{padding:20.6rem 5.8rem 14rem;background:var(--yellow);display:flex;flex-direction:column;align-items:center;gap:1.8rem}
+.trust .eyebrow{padding:1rem 2.6rem;font-size:2rem;line-height:1.4}
+.trust h2{width:74rem;margin:0;font-size:5.6rem;line-height:1.25;letter-spacing:-.02em}
+.trust .sub{width:74rem;margin:0;font-size:2.4rem;line-height:1.5;letter-spacing:-.02em}
+.cert-chips{width:74rem;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.8rem;margin:2.4rem 0 1.2rem}
+.cert-chips span{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.6rem .8rem 1.4rem;border:0;border-radius:99px;background:#fff;color:var(--navy);font-size:1.7rem;line-height:1.4;font-weight:700;white-space:nowrap}
+.cert-chips span::before{content:"✓";width:1.8rem;height:1.8rem;display:grid;place-items:center;border:1.5px solid var(--navy);border-radius:50%;font-size:1.2rem;line-height:1}
+.cert-grid{width:75.4rem;padding:3.2rem 2.8rem;background:var(--navy);border-radius:3.2rem;display:grid;grid-template-columns:repeat(3,22.2rem);grid-auto-rows:35.2rem;gap:1.6rem;justify-content:center}
+.cert-card{width:22.2rem;height:35.2rem;padding:1.4rem 1.4rem 1.6rem;background:#fff;border-radius:1.8rem;display:flex;flex-direction:column;align-items:center;gap:1.2rem}
+.cert-image{position:relative;width:19.4rem;height:27.6rem;flex:0 0 27.6rem;overflow:hidden;border:1px solid rgba(0,0,0,.06);border-radius:.8rem;background:#fff;display:flex;align-items:center;justify-content:center}
+.cert-image img{width:100%;height:100%;max-width:100%;object-fit:contain;border:0;border-radius:0}
+.cert-card strong{display:inline-flex;align-items:center;justify-content:center;min-height:3.4rem;margin:0;padding:.6rem 1.4rem;border-radius:99px;background:var(--yellow);font-size:1.6rem;line-height:1.4;color:var(--navy);white-space:nowrap}
 /* 10 주의사항 */
 .notice{padding:14rem 6rem;background:var(--yellow)}
 .notice h2{margin:1.8rem auto 3rem;font-size:5.2rem}
@@ -110,7 +113,7 @@ p{margin:0}
  .nosework{padding:7rem 2.5rem}.nosework h2{font-size:3.6rem}.step-head{gap:1.5rem}.step-num{flex-basis:7rem;height:5rem;font-size:2.8rem}.step strong{font-size:2.4rem}.step p{font-size:1.7rem}
  .ingredients{padding:9rem 2.5rem}.ingredients h2{font-size:4rem}.ingredients .emphasis{font-size:2.2rem}
  .spec{padding:6rem 2rem}.spec-table{font-size:1.4rem}.spec-table th{width:28%}
- .trust{padding:10rem 2rem 5rem}.trust h2{font-size:4rem}.cert-grid{gap:.8rem}.cert-card{padding:.8rem}.cert-image{height:12rem}.cert-card strong{font-size:1.1rem}
+ .trust{padding:10rem 2rem 7rem;gap:1.5rem}.trust h2,.trust .sub,.cert-chips{width:100%}.trust h2{font-size:3.4rem}.trust .sub{font-size:1.5rem}.cert-chips{gap:.6rem;margin:1rem 0}.cert-chips span{font-size:1.2rem;padding:.6rem 1rem}.cert-grid{width:100%;padding:1.6rem;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:.8rem}.cert-card{width:100%;height:auto;padding:.8rem;border-radius:1.2rem;gap:.8rem}.cert-image{width:100%;height:auto;aspect-ratio:194/276;flex-basis:auto}.cert-card strong{min-height:2.8rem;padding:.5rem .8rem;font-size:1.05rem}
  .notice{padding:8rem 2rem}.notice h2{font-size:4rem}.notice .step-flow{gap:.4rem}.flow-card{padding:1.8rem .3rem}.flow-icon{width:4.5rem;height:4.5rem}.flow-card strong{font-size:1.35rem}.flow-arrow{font-size:1.4rem}.notice-copy,.caution-list{padding:2rem}.notice-copy p,.caution-list li{font-size:1.4rem}
 }
 </style>
@@ -201,8 +204,8 @@ p{margin:0}
 </section>
 <section class="trust">
   <span class="eyebrow">TRUST &amp; SAFETY</span>
-  <h2>제품을 믿고 선택할 수 있도록</h2>
-  <p class="sub">원료부터 제조까지 철저히 관리된 품질 정보를 확인해 보세요.</p>
+  <h2>제품을 믿고<br>선택할 수 있도록</h2>
+  <p class="sub">원료부터 제조까지 철저히 관리된 안전한 품질,<br>펫원과의 협력으로 더욱 안심하고 급여할 수 있어요.</p>
   <div class="cert-chips"><span>HACCP</span><span>ISO 품질경영</span><span>ISO 식품안전</span><span>SQF</span><span>FDA</span><span>EU</span></div>
   <div class="cert-grid">
     <div class="cert-card"><div class="cert-image"><img src="img/Rectangle.png" alt="HACCP 인증서 이미지"></div><strong>HACCP 인증서</strong></div>
