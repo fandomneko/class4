@@ -61,11 +61,13 @@ p{margin:0}
 .step-num{flex:0 0 11.6rem;height:7.7rem;border-radius:99px;background:var(--navy);color:var(--yellow);display:grid;place-items:center;font-size:4rem;font-weight:900}
 .step strong{font-size:3.6rem;letter-spacing:-.04em}
 .step p{margin-top:1.4rem;font-size:2.4rem;color:var(--muted)}
-/* 07 원료 */
-.ingredients{padding:16rem 8rem 10rem;background:var(--yellow)}
-.ingredients h2{font-size:6rem;line-height:1.25}
-.ingredients img{width:100%;margin:4rem auto 2rem;border-radius:2.4rem;object-fit:cover}
-.ingredients .emphasis{font-size:3rem;font-weight:800;color:var(--navy)}
+/* 07 원료 : Figma 133:536 기준 */
+.ingredients{min-height:141.6rem;padding:9.5rem 8rem;background:var(--navy);border-radius:9rem 9rem 0 0;display:flex;flex-direction:column;align-items:center;gap:3rem}
+.ingredients h2{width:60.4rem;margin:0;color:#fff;font-size:7.5rem;line-height:1.25;letter-spacing:-.02em;text-align:center}
+.ingredients h2 span{display:block;font-size:9.6rem;letter-spacing:.08em}
+.ingredients img{width:71.1rem;height:68.2rem;margin:0 auto;aspect-ratio:345/331;border-radius:0;object-fit:cover}
+.ingredients .emphasis{margin:0;color:#fff;font-size:4rem;line-height:1.5;font-weight:400;text-align:center}
+.ingredients .emphasis strong{display:block;font-size:4.8rem;font-weight:500}
 /* 08 제품 정보 */
 .spec{padding:9rem 3.5rem;background:var(--navy);color:var(--yellow);text-align:left}
 .spec h2{margin-bottom:4rem;color:var(--yellow);text-align:center}
@@ -111,7 +113,7 @@ p{margin:0}
  .feature-info{padding:7rem 2rem 3rem;border-radius:4rem 4rem 0 0}.feature-info h2{font-size:4.4rem}.feature-info h3{font-size:2.6rem}.feature-grid{gap:1rem}.feature-card{min-height:14rem;border-radius:1.5rem}.feature-icon{width:6rem;height:6rem;object-fit:contain}.feature-card:nth-child(2) .feature-icon{font-size:1.8rem}.feature-card strong{font-size:2rem}.feature-card span{font-size:1.3rem}
  .size-story{padding-top:3rem}.size-caption{padding:4rem 2rem;font-size:2.2rem}.product-visual{height:auto;padding:0 1.8rem}.product-visual video{height:auto;aspect-ratio:815/377;object-fit:cover}
  .nosework{padding:7rem 2.5rem}.nosework h2{font-size:3.6rem}.step-head{gap:1.5rem}.step-num{flex-basis:7rem;height:5rem;font-size:2.8rem}.step strong{font-size:2.4rem}.step p{font-size:1.7rem}
- .ingredients{padding:9rem 2.5rem}.ingredients h2{font-size:4rem}.ingredients .emphasis{font-size:2.2rem}
+ .ingredients{min-height:0;padding:6rem 2.5rem 7rem;border-radius:4rem 4rem 0 0;gap:2rem}.ingredients h2{width:100%;font-size:3.8rem}.ingredients h2 span{font-size:4.8rem}.ingredients img{width:100%;height:auto;aspect-ratio:345/331}.ingredients .emphasis{font-size:2.2rem}.ingredients .emphasis strong{font-size:2.6rem}
  .spec{padding:6rem 2rem}.spec-table{font-size:1.4rem}.spec-table th{width:28%}
  .trust{padding:10rem 2rem 7rem;gap:1.5rem}.trust h2,.trust .sub,.cert-chips{width:100%}.trust h2{font-size:3.4rem}.trust .sub{font-size:1.5rem}.cert-chips{gap:.6rem;margin:1rem 0}.cert-chips span{font-size:1.2rem;padding:.6rem 1rem}.cert-grid{width:100%;padding:1.6rem;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:.8rem}.cert-card{width:100%;height:auto;padding:.8rem;border-radius:1.2rem;gap:.8rem}.cert-image{width:100%;height:auto;aspect-ratio:194/276;flex-basis:auto}.cert-card strong{min-height:2.8rem;padding:.5rem .8rem;font-size:1.05rem}
  .notice{padding:8rem 2rem}.notice h2{font-size:4rem}.notice .step-flow{gap:.4rem}.flow-card{padding:1.8rem .3rem}.flow-icon{width:4.5rem;height:4.5rem}.flow-card strong{font-size:1.35rem}.flow-arrow{font-size:1.4rem}.notice-copy,.caution-list{padding:2rem}.notice-copy p,.caution-list li{font-size:1.4rem}
@@ -171,9 +173,9 @@ p{margin:0}
   </div>
 </section>
 <section class="ingredients">
-  <h2>원재료부터 영양까지<br>꼼꼼하게</h2>
+  <h2>원재료부터 영양까지<span>꼼 꼼 하 게</span></h2>
   <img src="img/image 26.png" alt="제품 원재료와 제조 관련 이미지">
-  <p class="emphasis">육분 함유량 0% · 신선한 닭고기 사용</p>
+  <p class="emphasis">육분 함유량 0%<strong>신선한 닭고기 사용</strong></p>
 </section>
 <section class="spec">
   <h2>PRODUCT INFORMATION</h2>
