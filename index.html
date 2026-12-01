@@ -21,22 +21,22 @@ img{display:block;max-width:100%}
 .hero-hello:before{content:"Hello!";position:absolute;z-index:-1;left:-.2em;top:-.13em;color:rgba(113,70,141,.08)}
 .hero-title{font-size:clamp(52px,8.2vw,128px);line-height:1.1;font-weight:650;letter-spacing:-.055em;margin:8px 0 0}
 .profile{min-height:1080px;padding:110px 0 100px}
-.profile-grid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:6%;align-items:start;max-width:1180px}
-.profile-photo{height:592px;background:linear-gradient(145deg,#f6f3f7,#e9e4ed);display:flex;align-items:center;justify-content:center;overflow:hidden}.profile-photo img{width:100%;height:100%;object-fit:cover}
+.profile-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:55px;align-items:start;justify-items:center;max-width:1100px}
+.profile-left{width:100%;max-width:420px;text-align:center}.profile-photo{height:592px;width:100%;background:linear-gradient(145deg,#f6f3f7,#e9e4ed);display:flex;align-items:center;justify-content:center;overflow:hidden}.profile-photo img{width:100%;height:100%;object-fit:cover}
 .profile-name{margin:28px 0 30px;font-size:48px;font-weight:600;letter-spacing:-.06em}
 .profile-name span{font-size:24px;font-weight:300;letter-spacing:0;margin-left:8px}
 .profile-meta{font-size:24px;line-height:1.45;font-weight:350}
 .mail-icon{width:30px;height:24px;object-fit:contain;margin-top:22px}
 .email{font-size:22px;margin-top:8px}
-.profile-copy{padding-top:8px;text-align:center}
+.profile-copy{padding-top:8px;text-align:center;width:100%}
 .profile-copy h2{font-size:clamp(32px,2.5vw,48px);line-height:1.18;letter-spacing:-.055em;margin:0;font-weight:750}
 .profile-copy h2 em{font-style:normal;color:var(--purple)}
 .profile-desc{font-size:24px;line-height:1.35;font-weight:300;margin:12px 0 95px}
-.profile-details{display:grid;grid-template-columns:150px 1fr 1.4fr;gap:clamp(22px,3vw,52px);align-items:start;text-align:left}
+.profile-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,52px);align-items:start;text-align:center;width:100%;max-width:1000px;margin:0 auto}
 .detail{min-height:480px}
 .detail+.detail{border-left:1px solid #777;padding-left:clamp(20px,3vw,52px)}
 .detail h3{font-size:40px;font-weight:500;margin:0 0 30px;letter-spacing:-.04em;white-space:nowrap}
-.interests{display:flex;flex-direction:column;align-items:center;gap:22px}
+.interests{display:flex;flex-direction:column;align-items:center;gap:22px}.cert-list{text-align:center}.software-list{max-width:430px;margin:0 auto;text-align:left}
 .interest{display:flex;flex-direction:column;align-items:center;font-size:16px;font-weight:300}
 .interest-icon{height:63px;width:63px;display:grid;place-items:center}.interest-icon img{width:100%;height:100%;object-fit:contain}
 .cert-list{font-size:24px;line-height:1.95;font-weight:300}
