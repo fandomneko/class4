@@ -1,155 +1,175 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f7f4">
-  <meta name="description" content="김민진의 웹 콘텐츠 디자인 포트폴리오">
-  <title>MinJin Kim — Portfolio</title>
-  <style>
-    @font-face{font-family:Pretendard;src:url('font/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
-    :root{--ink:#171817;--muted:#777b77;--line:#d9dcd7;--paper:#f7f7f4;--accent:#d9ff62}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:Pretendard,Arial,sans-serif;word-break:keep-all}
-    a{color:inherit;text-decoration:none}
-    .wrap{width:min(1440px,calc(100% - 96px));margin:auto}
-    .topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-    .brand{font-size:14px;font-weight:800;letter-spacing:.08em}
-    .nav{display:flex;gap:34px;font-size:12px;font-weight:700;letter-spacing:.08em}
-    .nav a{transition:opacity .2s}.nav a:hover{opacity:.48}
-    .intro{min-height:calc(100svh - 82px);display:flex;flex-direction:column;justify-content:center;padding:100px 0 110px;position:relative}
-    .eyebrow,.section-no{font-size:12px;letter-spacing:.14em;font-weight:700;color:var(--muted)}
-    .intro h1{font-size:clamp(76px,13vw,190px);line-height:.86;letter-spacing:-.095em;margin:28px 0 34px;font-weight:800}
-    .intro h1 span{display:block;color:#a6aaa3}
-    .intro-bottom{display:flex;justify-content:space-between;align-items:end;gap:24px}
-    .intro-bottom p{font-size:16px;line-height:1.7;color:#555b55;margin:0;max-width:420px}
-    .scroll-cue{font-size:11px;font-weight:700;letter-spacing:.13em}
-    .profile{padding:140px 0 150px;border-top:1px solid var(--line)}
-    .profile-grid{display:grid;grid-template-columns:minmax(280px,.82fr) 1.5fr;gap:8%;align-items:start}
-    .profile-visual{min-height:580px;background:#e7e9e3;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
-    .profile-visual:before,.profile-visual:after{content:"";position:absolute;border:1px solid rgba(23,24,23,.15);border-radius:50%;width:390px;height:390px}
-    .profile-visual:after{width:280px;height:280px}
-    .profile-visual strong{font-size:clamp(70px,9vw,130px);letter-spacing:-.1em;z-index:1}
-    .profile-visual small{position:absolute;left:28px;bottom:25px;font-size:10px;letter-spacing:.16em}
-    .profile-copy h2{font-size:clamp(30px,3.2vw,48px);line-height:1.35;letter-spacing:-.055em;margin:0 0 22px;font-weight:750}
-    .profile-copy .desc{font-size:15px;line-height:1.9;color:#626760;margin:0 0 62px;max-width:780px}
-    .identity{display:flex;justify-content:space-between;gap:30px;align-items:end;padding-bottom:34px;border-bottom:1px solid var(--line)}
-    .identity h3{font-size:32px;margin:0 0 12px;letter-spacing:-.05em}
-    .identity p{font-size:13px;color:var(--muted);line-height:1.8;margin:0}
-    .identity a{font-size:13px;border-bottom:1px solid var(--ink);padding-bottom:4px}
-    .profile-details{display:grid;grid-template-columns:.75fr .95fr 1.3fr;gap:32px;padding-top:42px}
-    .detail h3{font-size:13px;letter-spacing:.08em;margin:0 0 24px}
-    .detail p,.detail li{font-size:13px;line-height:1.9;color:#626760}
-    .detail ul{padding:0;margin:0;list-style:none}
-    .interest-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-    .interest{border:1px solid var(--line);padding:13px 12px;font-size:12px}
-    .software-list{display:grid;gap:16px}
-    .software{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center}
-    .software b{font-size:13px}
-    .software span{font-size:12px;color:var(--muted);line-height:1.6}
-    .projects{padding:130px 0 150px;background:#eceee8}
-    .section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:48px}
-    .section-head h2{font-size:clamp(38px,5vw,66px);letter-spacing:-.07em;margin:12px 0 0}
-    .section-head p{font-size:12px;color:var(--muted);letter-spacing:.08em}
-    .project-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-    .project-card{background:var(--paper);display:block;overflow:hidden}
-    .project-image{height:clamp(260px,34vw,470px);position:relative;overflow:hidden;background:#dfe2dc}
-    .project-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
-    .project-card:hover .project-image img{transform:scale(1.045)}
-    .project-image:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.22));pointer-events:none}
-    .project-image .number{position:absolute;z-index:1;top:22px;left:24px;color:white;font-size:11px;letter-spacing:.13em}
-    .project-info{padding:26px 28px 30px;display:flex;justify-content:space-between;gap:20px;align-items:end}
-    .project-info small{font-size:10px;letter-spacing:.13em;color:var(--muted);font-weight:700}
-    .project-info h3{font-size:clamp(20px,2vw,27px);letter-spacing:-.05em;margin:10px 0}
-    .project-info p{font-size:12px;color:var(--muted);margin:0}
-    .arrow{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:20px;flex:none;transition:background .2s,color .2s}
-    .project-card:hover .arrow{background:var(--ink);color:white}
-    .closing{min-height:460px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px 24px}
-    .closing p{font-size:11px;letter-spacing:.16em;color:var(--muted);font-weight:700}
-    .closing h2{font-size:clamp(54px,10vw,130px);letter-spacing:-.09em;margin:20px 0;font-weight:800}
-    footer{border-top:1px solid var(--line);padding:24px 0;display:flex;justify-content:space-between;font-size:11px;color:var(--muted);letter-spacing:.08em}
-    @media(max-width:900px){.wrap{width:min(100% - 48px,720px)}.profile-grid{grid-template-columns:1fr;gap:48px}.profile-visual{min-height:430px}.profile-details{grid-template-columns:1fr 1fr}.detail:last-child{grid-column:1/-1}}
-    @media(max-width:600px){.wrap{width:calc(100% - 40px)}.topbar{height:68px}.nav{gap:15px;font-size:10px}.intro{min-height:calc(88svh - 68px);padding:90px 0}.intro h1{font-size:clamp(68px,17vw,105px)}.intro-bottom{align-items:start;flex-direction:column}.intro-bottom p{font-size:14px}.profile,.projects{padding:88px 0}.profile-visual{min-height:360px}.profile-copy .desc{margin-bottom:42px}.identity{align-items:start;flex-direction:column}.identity h3{font-size:28px}.profile-details{grid-template-columns:1fr;gap:34px}.detail:last-child{grid-column:auto}.software{grid-template-columns:95px 1fr}.section-head{align-items:start;flex-direction:column;gap:12px}.project-grid{grid-template-columns:1fr;gap:20px}.project-image{height:290px}.project-info{padding:22px}.closing{min-height:340px}footer{font-size:9px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="김민진의 웹 콘텐츠 디자인 포트폴리오">
+<title>김민진 | Portfolio</title>
+<style>
+@font-face{font-family:Pretendard;src:url('font/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{--purple:#71468d;--deep:#1f0440;--text:#111;--soft:#f3edf6;--line:#b8a9c1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--text);font-family:Pretendard,Arial,sans-serif;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.frame{width:100%;overflow:hidden}
+.inner{width:min(1740px,calc(100% - 9.4vw));margin:0 auto}
+.hero{height:min(100vh,1080px);min-height:650px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+.hero-hello{position:relative;font-size:clamp(110px,14vw,200px);line-height:.9;font-weight:900;letter-spacing:-.075em;color:var(--purple);margin:0}
+.hero-hello:before{content:"Hello!";position:absolute;z-index:-1;left:-.2em;top:-.13em;color:rgba(113,70,141,.08)}
+.hero-title{font-size:clamp(52px,8.2vw,128px);line-height:1.1;font-weight:650;letter-spacing:-.055em;margin:8px 0 0}
+.profile{min-height:1080px;padding:110px 0 100px}
+.profile-grid{display:grid;grid-template-columns:461px minmax(0,1fr);gap:7.6%;align-items:start}
+.profile-photo{height:592px;background:linear-gradient(145deg,#f6f3f7,#e9e4ed);display:flex;align-items:center;justify-content:center;color:rgba(113,70,141,.28);font-size:120px;font-weight:800;letter-spacing:-.1em}
+.profile-name{margin:28px 0 30px;font-size:48px;font-weight:600;letter-spacing:-.06em}
+.profile-name span{font-size:24px;font-weight:300;letter-spacing:0;margin-left:8px}
+.profile-meta{font-size:24px;line-height:1.45;font-weight:350}
+.mail-icon{width:30px;height:20px;border:2px solid #111;margin-top:22px;position:relative}
+.mail-icon:after,.mail-icon:before{content:"";position:absolute;top:1px;width:18px;height:2px;background:#111}
+.mail-icon:before{left:0;transform:rotate(35deg);transform-origin:left}
+.mail-icon:after{right:0;transform:rotate(-35deg);transform-origin:right}
+.email{font-size:22px;margin-top:8px}
+.profile-copy{padding-top:8px}
+.profile-copy h2{font-size:clamp(32px,2.5vw,48px);line-height:1.18;letter-spacing:-.055em;margin:0;font-weight:750}
+.profile-copy h2 em{font-style:normal;color:var(--purple)}
+.profile-desc{font-size:24px;line-height:1.35;font-weight:300;margin:12px 0 95px}
+.profile-details{display:grid;grid-template-columns:160px 1fr 1.5fr;gap:clamp(28px,4.4vw,85px);align-items:start}
+.detail{min-height:480px}
+.detail+.detail{border-left:1px solid #777;padding-left:clamp(25px,4.3vw,85px)}
+.detail h3{font-size:40px;font-weight:500;margin:0 0 30px;letter-spacing:-.04em;white-space:nowrap}
+.interests{display:flex;flex-direction:column;align-items:center;gap:22px}
+.interest{display:flex;flex-direction:column;align-items:center;font-size:16px;font-weight:300}
+.interest-icon{height:63px;width:63px;display:grid;place-items:center;font-size:52px;line-height:1}
+.cert-list{font-size:24px;line-height:1.95;font-weight:300}
+.software-list{display:grid;gap:13px}
+.software{display:grid;grid-template-columns:46px minmax(0,1fr);gap:15px;align-items:start}
+.software-icon{width:46px;height:46px;border-radius:9px;background:#222;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+.software-icon.ps{background:#071e37;color:#31a8ff}.software-icon.ai{background:#321900;color:#ff9a00}.software-icon.id{background:#4b062a;color:#ff4d94}.software-icon.fig{background:#242424;color:#fff}
+.skill-content{min-width:0}
+.dots{display:flex;gap:10px;flex-wrap:nowrap;margin:0 0 5px}
+.dots i{width:15px;height:15px;border-radius:50%;background:#111;display:block;flex:none}
+.dots i.off{background:#fff;border:1px solid #111}
+.skill-content p{font-size:14px;line-height:1.35;margin:0;font-weight:300}
+.ai-section{min-height:2753px;padding:193px 0 160px;background:linear-gradient(180deg,#fff 0%,#fff 70%,#f5edf9 100%)}
+.section-ribbon{display:inline-flex;align-items:center;background:rgba(153,0,255,.25);padding:0 24px 0 13px;position:relative;margin:0 0 160px}
+.section-ribbon:after{content:"";position:absolute;right:0;top:0;width:28px;height:100%;background:rgba(153,0,255,.39)}
+.section-ribbon h2{font-size:clamp(42px,4.7vw,90px);line-height:1.3;margin:0;font-weight:750;letter-spacing:-.05em}
+.timeline{position:relative;display:grid;gap:100px;padding-left:160px}
+.timeline:before{content:"";position:absolute;left:33px;top:24px;bottom:25px;width:1px;background:#a85be1}
+.timeline-item{position:relative}
+.timeline-item:before{content:"";position:absolute;left:-160px;top:0;width:65px;height:65px;border-radius:50%;background:rgba(113,70,141,.22);box-shadow:inset 0 0 0 17px rgba(113,70,141,.14)}
+.timeline-item:after{content:"";position:absolute;left:-143px;top:17px;width:31px;height:31px;border-radius:50%;background:#9872ad}
+.timeline-item h3{font-size:clamp(24px,2.5vw,48px);line-height:1.3;font-weight:550;margin:0 0 28px;letter-spacing:-.035em}
+.timeline-item p{font-size:clamp(19px,2.1vw,40px);line-height:1.32;color:#471f61;margin:0;font-weight:400}
+.works{padding:120px 0 130px;background:linear-gradient(180deg,#fff 0%,#fff 78%,#f3eaf7 100%)}
+.works-title{text-align:center;font-size:clamp(76px,8vw,150px);color:var(--purple);font-weight:900;letter-spacing:-.07em;margin:0 0 125px}
+.work-visual{width:100%;height:auto;aspect-ratio:1810/765;object-fit:cover;border-radius:20px;background:#eee}
+.work-row{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:34px 42px 40px;border-bottom:1px solid #999}
+.work-row h3{font-size:clamp(25px,2.5vw,48px);font-weight:700;color:var(--deep);margin:0;letter-spacing:-.04em}
+.work-link{flex:none;display:flex;align-items:center;justify-content:center;gap:24px;width:238px;height:78px;border-radius:20px;background:rgba(76,24,116,.63);color:white;font-size:32px;transition:background .2s}
+.work-link:hover{background:var(--purple)}
+.work-description{text-align:center;font-size:clamp(18px,2.1vw,40px);line-height:1.67;margin:95px auto 145px;max-width:1500px;font-weight:350}
+.work-visual.second{aspect-ratio:1790/852}
+.work-description.last{margin-bottom:0}
+.thanks{height:min(100vh,1080px);min-height:620px;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,#fff 0%,#fff 50%,#eee4f2 100%)}
+.thanks h2{font-size:clamp(70px,10vw,150px);line-height:1.12;letter-spacing:-.06em;margin:0;font-weight:650}
+.thanks h2 span{display:block;color:var(--purple);font-weight:900}
+footer{padding:24px 5%;display:flex;justify-content:space-between;border-top:1px solid #ddd;font-size:13px;letter-spacing:.06em}
+@media(max-width:1100px){
+ .profile{padding:70px 0}.profile-grid{grid-template-columns:320px 1fr;gap:5%}.profile-photo{height:420px}.profile-details{grid-template-columns:1fr 1.2fr;gap:25px}.detail:last-child{grid-column:1/-1;border-left:0;border-top:1px solid #777;padding:30px 0 0}.detail{min-height:0}.profile-desc{margin-bottom:55px}.detail h3{font-size:30px}
+ .ai-section{min-height:0}.timeline{gap:75px;padding-left:105px}.timeline:before{left:24px}.timeline-item:before{left:-105px;width:50px;height:50px}.timeline-item:after{left:-92px;top:13px;width:24px;height:24px}
+}
+@media(max-width:650px){
+ .inner{width:calc(100% - 40px)}.hero{min-height:560px;height:90svh}.hero-hello{font-size:clamp(88px,19vw,130px)}.hero-title{font-size:clamp(43px,9vw,65px)}
+ .profile{padding:60px 0}.profile-grid{grid-template-columns:1fr;gap:45px}.profile-photo{height:auto;aspect-ratio:461/592;max-height:520px}.profile-name{font-size:38px;margin:20px 0}.profile-name span{font-size:19px}.profile-meta{font-size:19px}.email{font-size:18px}
+ .profile-copy h2{font-size:30px}.profile-desc{font-size:17px;line-height:1.6;margin:16px 0 45px}.profile-details{grid-template-columns:1fr 1fr;gap:22px}.detail+.detail{padding-left:20px}.detail h3{font-size:22px;white-space:normal;margin-bottom:22px}.interests{display:grid;grid-template-columns:1fr 1fr;gap:20px}.interest-icon{font-size:42px;width:50px;height:50px}.cert-list{font-size:16px;line-height:2}.detail:last-child{grid-column:1/-1;padding-top:26px}.software-list{gap:14px}.software{grid-template-columns:40px 1fr;gap:10px}.software-icon{width:40px;height:40px}.dots{gap:6px}.dots i{width:10px;height:10px}.skill-content p{font-size:12px}
+ .ai-section{padding:75px 0 100px}.section-ribbon{margin-bottom:85px}.section-ribbon h2{font-size:38px}.timeline{padding-left:55px;gap:55px}.timeline:before{left:12px}.timeline-item:before{left:-55px;width:26px;height:26px;box-shadow:inset 0 0 0 7px rgba(113,70,141,.14)}.timeline-item:after{left:-48px;top:7px;width:12px;height:12px}.timeline-item h3{font-size:20px;margin-bottom:12px}.timeline-item p{font-size:16px;line-height:1.55}
+ .works{padding:75px 0}.works-title{margin-bottom:55px}.work-visual{border-radius:12px;aspect-ratio:1.25/1}.work-row{padding:22px 4px;align-items:flex-start}.work-row h3{font-size:19px;line-height:1.4}.work-link{width:112px;height:44px;font-size:16px;gap:8px;border-radius:12px}.work-description{font-size:16px;line-height:1.8;margin:42px auto 70px}.work-visual.second{aspect-ratio:1.15/1}
+ .thanks{min-height:520px}.thanks h2{font-size:clamp(48px,12vw,76px)}footer{font-size:10px;gap:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
 <body>
-  <header class="topbar wrap">
-    <a class="brand" href="#home">MINJIN KIM / PORTFOLIO</a>
-    <nav class="nav" aria-label="주요 메뉴">
-      <a href="#projects">PROJECTS</a><a href="#profile">PROFILE</a><a href="#contact">CONTACT</a>
-    </nav>
-  </header>
+<main>
+<section class="hero frame" id="home" aria-label="포트폴리오 인트로">
+  <p class="hero-hello">Hello!</p>
+  <h1 class="hero-title">MinJin’s Portfolio</h1>
+</section>
 
-  <main>
-    <section class="intro wrap" id="home">
-      <div class="eyebrow">PORTFOLIO / 2026</div>
-      <h1>Hello!<span>MinJin’s</span>Portfolio</h1>
-      <div class="intro-bottom">
-        <p>기획과 디자인을 연결하는 웹 콘텐츠 디자이너<br>사용자의 관점에서 정보를 정리하고, 시각적인 결과물로 구현합니다.</p>
-        <a class="scroll-cue" href="#projects">SELECTED WORKS ↓</a>
-      </div>
+<section class="profile frame" id="profile">
+ <div class="inner profile-grid">
+  <div class="profile-left">
+   <div class="profile-photo" role="img" aria-label="프로필 사진 자리">MK.</div>
+   <h2 class="profile-name">김민진<span>Kim Min Jin</span></h2>
+   <p class="profile-meta">경민IT고등학교 디자인과<br>2008.11.11</p>
+   <div class="mail-icon" aria-hidden="true"></div>
+   <p class="email">E. minjin6671@gmail.com</p>
+  </div>
+  <div class="profile-copy">
+   <h2>쉽게 타협하지 않고<br><em>더 좋은 답을 찾을 때까지</em> 고민하는 디자이너입니다.</h2>
+   <p class="profile-desc">눈에 보이는 결과에 쉽게 만족하기보다<br>더 나은 방향을 찾기 위해 끊임없이 살펴보고 시도하며 스스로 납득할 수 있는 결과를 만들어갑니다.</p>
+   <div class="profile-details">
+    <section class="detail">
+     <h3>Interests</h3>
+     <div class="interests">
+      <div class="interest"><span class="interest-icon">▤</span>Reading</div>
+      <div class="interest"><span class="interest-icon">♟</span>Cat</div>
+      <div class="interest"><span class="interest-icon">◉</span>Drawing &amp; design</div>
+      <div class="interest"><span class="interest-icon">♫</span>Music</div>
+     </div>
     </section>
+    <section class="detail">
+     <h3>Certifications</h3>
+     <div class="cert-list">GTQ 포토샵 1급<br>GTQ 일러스트레이터 1급<br>GTQ 인디자인 1급<br>컴퓨터그래픽기능사 2급</div>
+    </section>
+    <section class="detail">
+     <h3>Soft ware</h3>
+     <div class="software-list">
+      <div class="software"><b class="software-icon ps">Ps</b><div class="skill-content"><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></div><p>사진 편집 및 보정, 이미지 합성, 그래픽 효과, 배경 및 오브젝트 제거, 색상변경, 드로잉, 인물보정 등의 기능 활용</p></div></div>
+      <div class="software"><b class="software-icon ai">Ai</b><div class="skill-content"><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></div><p>패스파인더, 벡터 드로잉, 로고 제작, 패스 편집, 타이포그래피, 패턴제작 기능 활용</p></div></div>
+      <div class="software"><b class="software-icon id">Id</b><div class="skill-content"><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div><p>페이지 편집, 마스터 페이지, 그리드 설정, 문단 스타일, 문자 스타일, 텍스트 흐름, 이미지 배치 기능 활용</p></div></div>
+      <div class="software"><b class="software-icon fig">F</b><div class="skill-content"><div class="dots"><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div><p>오토레이아웃, 컴포넌트, 프로토타입 기능 활용</p></div></div>
+      <div class="software"><b class="software-icon">GH</b><div class="skill-content"><div class="dots"><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div><p>코드작성, 깃허브 페이지 배포</p></div></div>
+      <div class="software"><b class="software-icon">HTML</b><div class="skill-content"><div class="dots"><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div><p>반응형 웹사이트 퍼블리싱, swiper 플러그인 사용</p></div></div>
+     </div>
+    </section>
+   </div>
+  </div>
+ </div>
+</section>
 
-    <section class="profile" id="profile">
-      <div class="wrap profile-grid">
-        <div class="profile-visual" aria-label="김민진 프로필 이미지 영역"><strong>MK.</strong><small>DESIGNER / 2026</small></div>
-        <div class="profile-copy">
-          <div class="section-no">01 / PROFILE</div>
-          <h2>쉽게 타협하지 않고<br>더 좋은 답을 찾을 때까지 고민하는 디자이너입니다.</h2>
-          <p class="desc">눈에 보이는 결과에 쉽게 만족하기보다 더 나은 방향을 찾기 위해 끊임없이 살펴보고 시도하며 스스로 납득할 수 있는 결과를 만들어갑니다.</p>
-          <div class="identity">
-            <div><h3>김민진 <span style="font-size:17px;font-weight:400;color:#777">Kim Min Jin</span></h3><p>경민IT고등학교 디자인과<br>2008.11.11</p></div>
-            <a href="mailto:minjin6671@gmail.com">E. minjin6671@gmail.com ↗</a>
-          </div>
-          <div class="profile-details">
-            <div class="detail">
-              <h3>INTERESTS</h3>
-              <div class="interest-list"><div class="interest">Reading</div><div class="interest">Cat</div><div class="interest">Drawing &amp; Design</div><div class="interest">Music</div></div>
-            </div>
-            <div class="detail">
-              <h3>CERTIFICATIONS</h3>
-              <ul><li>GTQ 포토샵 1급</li><li>GTQ 일러스트레이터 1급</li><li>GTQ 인디자인 1급</li><li>컴퓨터그래픽기능사 2급</li></ul>
-            </div>
-            <div class="detail">
-              <h3>SOFTWARE &amp; SKILLS</h3>
-              <div class="software-list">
-                <div class="software"><b>Photoshop</b><span>사진 편집 및 보정, 이미지 합성, 그래픽 효과</span></div>
-                <div class="software"><b>Illustrator</b><span>벡터 드로잉, 로고 제작, 패스 편집, 타이포그래피</span></div>
-                <div class="software"><b>InDesign</b><span>페이지 편집, 그리드 설정, 문단·문자 스타일</span></div>
-                <div class="software"><b>Figma</b><span>오토레이아웃, 컴포넌트, 프로토타입</span></div>
-                <div class="software"><b>HTML / CSS / JS</b><span>반응형 웹사이트 퍼블리싱, 인터랙션 구현</span></div>
-                <div class="software"><b>GitHub</b><span>코드 관리 및 GitHub Pages 배포</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="ai-section frame" id="ai-work">
+ <div class="inner">
+  <div class="section-ribbon"><h2>작업 중 AI 활용</h2></div>
+  <div class="timeline">
+   <article class="timeline-item"><h3>AI를 활용해 디자인 아이디어를 탐색하고 직접 검토하며 개선 방향 구체화</h3><p>AI를 활용해 레이아웃과 이미지 배치 등 다양한 디자인 방향을 탐색하고,<br>프로젝트의 콘셉트와 어울리는 방식을 직접 비교·검토하여<br>디자인 방향을 구체화했습니다.</p></article>
+   <article class="timeline-item"><h3>AI를 활용해 HTML, CSS, 자바스크립트 코드 작성 및 수정</h3><p>웹페이지의 구조와 스타일, 인터랙션을 구현하는 코드를 작성하고, AI를 활용하여<br>원하는 디자인과 기능에 맞게 코드를 수정했습니다.</p></article>
+   <article class="timeline-item"><h3>이미지 경로 설정 및 페이지 간 연결 작업</h3><p>AI를 활용해 프로젝트에 필요한 이미지 파일을 탐색하고 경로를 연결했으며,<br>메인페이지와 상세페이지 사이의 이동 및 콘텐츠 연결을 구현했습니다.</p></article>
+   <article class="timeline-item"><h3>이미지의 위치, 크기, 비율 및 배경 효과 조정</h3><p>AI를 활용해 페이지별 콘텐츠에 어울리는 이미지를 적용하고, 이미지의 위치와 크기,<br>비율 및 그라데이션·오버레이 효과를 조정해 전체적인 화면 구성을 개선했습니다.</p></article>
+   <article class="timeline-item"><h3>작업 중 발생한 코드 및 레이아웃 오류 수정</h3><p>AI를 활용해 작업 중 발생한 이미지 미적용, 링크 연결 오류, 레이아웃 틀어짐 등의<br>원인을 확인하고 코드를 수정해 문제를 해결했습니다.</p></article>
+   <article class="timeline-item"><h3>수정 결과를 직접 확인하고 문제점 발견 시 수정 요청</h3><p>구현된 웹페이지와 상세페이지를 직접 확인하며 이미지 배치, 콘텐츠 간격,<br>반응형 구성 및 인터랙션의 문제점을 발견하고 필요한 수정 사항을 전달했습니다.</p></article>
+   <article class="timeline-item"><h3>요구사항을 구체적으로 전달하고 결과물을 반복적으로 검토 및 개선</h3><p>원하는 디자인과 기능을 구체적인 조건으로 전달하고, 수정된 결과물을 반복적으로<br>확인하며 의도한 방향과 차이가 있는 부분을 추가로 개선했습니다.</p></article>
+  </div>
+ </div>
+</section>
 
-    <section class="projects" id="projects">
-      <div class="wrap">
-        <div class="section-head"><div><div class="section-no">02 / SELECTED PROJECTS</div><h2>주요 프로젝트</h2></div><p>PROJECTS 01 — 02</p></div>
-        <div class="project-grid">
-          <a class="project-card" href="kolmar/" aria-label="한국콜마 웹사이트 리뉴얼 프로젝트 보기">
-            <div class="project-image"><img src="kolmar/img/hero.png" alt="한국콜마 웹사이트 리뉴얼 프로젝트 화면"><span class="number">SELECTED WORK / 01</span></div>
-            <div class="project-info"><div><small>WEB RENEWAL</small><h3>한국콜마 웹사이트 리뉴얼</h3><p>기업 정보 구조 개선 · UI/UX 디자인 · HTML/CSS/JS 퍼블리싱</p></div><span class="arrow">↗</span></div>
-          </a>
-          <a class="project-card" href="pathroom/" aria-label="패스룸 상세페이지 리디자인 프로젝트 보기">
-            <div class="project-image"><img src="pathroom/img/img1.png" alt="패스룸 믹스드 트릿 저키 상세페이지 리디자인"><span class="number">SELECTED WORK / 02</span></div>
-            <div class="project-info"><div><small>DETAIL PAGE</small><h3>PATHROOM 상세페이지 리디자인</h3><p>제품 콘텐츠 구성 · 이미지 편집 · 상세페이지 리디자인</p></div><span class="arrow">↗</span></div>
-          </a>
-        </div>
-      </div>
-    </section>
+<section class="works frame" id="projects">
+ <div class="inner">
+  <h2 class="works-title">Works</h2>
+  <img class="work-visual" src="kolmar/pathroom/01.png" alt="한국콜마 웹사이트 리뉴얼 첫 화면 미리보기">
+  <div class="work-row"><h3>한국콜마 웹사이트 리뉴얼</h3><a class="work-link" href="kolmar/index.html" target="_blank" rel="noopener">바로가기 ↗</a></div>
+  <p class="work-description">기존 한국콜마 웹사이트는 정보 위주의 구성으로 다소 오래되고 단조로운 인상을 주었으며,<br>경쟁업체와 비교해 기업의 기술력과 사업 역량이 충분히 돋보이지 않는다는 아쉬움이 있었습니다.<br>이에 다양한 사업 분야와 연구개발 역량이 효과적으로 전달되도록 정보 구조와 이미지,<br>레이아웃을 개선해 현대적인 기업 웹사이트로 리뉴얼하는 데 집중했습니다.</p>
+  <img class="work-visual second" src="pathroom/img/Rectangle.png" alt="패스룸 믹스드 트릿 저키 상세페이지 리디자인 미리보기">
+  <div class="work-row"><h3>패스룸 [믹스드 트릿 저키] 상세페이지 리뉴얼</h3><a class="work-link" href="pathroom/index.html" target="_blank" rel="noopener">바로가기 ↗</a></div>
+  <p class="work-description last">인지도 있는 브랜드임에도 기존 상세페이지는 설명이 지나치게 많고 복잡하게 구성되어<br>제품의 핵심 특징과 장점이 한눈에 들어오지 않는다는 아쉬움이 있었습니다.<br>이에 불필요하게 복잡한 설명을 정리하고, 제품의 특징과 장점이 직관적으로 전달되도록 이미지와 텍스트의 배치,<br>콘텐츠 흐름 및 시각적 위계를 개선하는 데 집중했습니다.</p>
+ </div>
+</section>
 
-    <section class="closing" id="contact">
-      <p>THANK YOU FOR YOUR TIME</p>
-      <h2>Thanks for watching!</h2>
-      <a href="mailto:minjin6671@gmail.com">CONTACT ↗</a>
-    </section>
-  </main>
-  <footer class="wrap"><span>MINJIN KIM © 2026</span><span>PORTFOLIO / WEB CONTENT DESIGN</span></footer>
+<section class="thanks frame" id="contact"><h2><span>Thanks</span>for watching!</h2></section>
+</main>
+<footer><span>MINJIN KIM © 2026</span><span>PORTFOLIO</span></footer>
 </body>
 </html>
