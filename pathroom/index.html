@@ -49,7 +49,8 @@ p{margin:0}
 .size-story img{width:86%;margin:0 auto;max-height:57.1rem;object-fit:cover}
 .size-caption{margin-top:0;padding:7.5rem 3rem 7.6rem;background:rgba(26,40,104,.52);color:#fff;font-size:3.2rem;line-height:1.45;font-weight:400}
 /* 05. 제품 영상 / 비주얼 */
-.product-visual{height:377px;padding:0 2.7rem;background:var(--yellow)}
+.product-visual{height:377px;padding:0 2.7rem;background:var(--yellow);display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
+.product-visual video{display:block;width:100%;height:100%;object-fit:cover;border-radius:0;background:#000}
 
 /* 06. 노즈워크 */
 .nosework{padding:11.5rem 8rem 8rem;background:var(--yellow);text-align:left}
@@ -154,8 +155,8 @@ p{margin:0}
   <img src="img/img4.png" alt="제품 크기와 형태를 보여주는 이미지">
   <p class="size-caption">작은 사이즈의 저칼로리 간식으로,<br>작은 강아지부터 노령견까지<br>훈련과 놀이에 사용해도 부담이 없어요!</p>
 </section>
-<section class="product-visual">
-  
+<section class="product-visual" aria-label="노즈워크 놀이 영상">
+  <video src="img/treatjerkyallinone01_03_h264_1763464852276.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="간식시간을 놀이처럼 즐기는 노즈워크 영상"></video>
 </section>
 <section class="nosework">
   <h2>간식시간을 놀이처럼,<br>노즈워크로</h2>
