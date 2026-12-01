@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="페스룸 믹스드 트릿 저키 올인원 상세페이지">
+<title>믹스드 트릿 저키 올인원 | 페스룸</title>
+<style>
+@font-face{font-family:Pretendard;src:url('../font/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{--yellow:#ffd350;--navy:#1a2868;--ink:#132052;--muted:#4a557f;--white:#fff;--font:Pretendard,Arial,sans-serif}
+*{box-sizing:border-box}
+html{font-size:62.5%;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--font);word-break:keep-all}
+img{display:block;max-width:100%}
+#wrap{width:100%;max-width:870px;margin:0 auto;overflow:hidden;background:var(--yellow)}
+section{position:relative;width:100%;text-align:center}
+.inner{width:calc(100% - 12rem);max-width:740px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;justify-content:center;padding:1rem 2.6rem;border-radius:99px;background:var(--navy);color:var(--yellow);font-size:2rem;font-weight:800;letter-spacing:.08em}
+h2{margin:0;color:var(--navy);font-size:5.2rem;line-height:1.25;font-weight:800;letter-spacing:-.04em}
+p{margin:0}
+.sub{font-size:2rem;line-height:1.65;color:var(--muted)}
+/* 01. 제품 소개 */
+.hero{padding:17.4rem 6rem 0;background:var(--yellow)}
+.hero-copy{max-width:658px;margin:0 auto 8.2rem}
+.hero h1{margin:0 0 1.8rem;color:var(--navy);font-size:9.6rem;line-height:.9;font-weight:900;letter-spacing:-.055em}
+.hero h2{font-size:4.8rem}
+.hero .sub{margin-top:.5rem;font-size:2.4rem;color:var(--ink)}
+.hero-photo{width:100%;aspect-ratio:1/1;object-fit:cover}
+/* 02. 공감 */
+.concern{padding:16.9rem 0 0;background:linear-gradient(180deg,var(--yellow) 0%,#fff 44%)}
+.concern h2{font-size:6.4rem}
+.concern .sub{margin-top:3.3rem;font-size:2.4rem}
+.concern-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2.9rem;margin-top:11rem;text-align:left}
+.concern-card{min-height:12.7rem;padding:2rem;border-radius:2rem;background:var(--yellow);display:flex;flex-direction:column;justify-content:center;gap:1.2rem}
+.concern-card strong{font-size:2rem}.concern-card span{font-size:1.1rem;line-height:1.5}
+.concern-photo{width:100%;height:70.2rem;object-fit:cover;margin-top:11rem}
+/* 03 핵심 특징 */
+.feature-photo{width:100%;aspect-ratio:1/1;object-fit:cover}
+.feature-info{margin-top:-.1rem;padding:10.4rem 5.1rem 5.3rem;border-radius:9rem 9rem 0 0;background:var(--navy);color:#fff}
+.feature-info h3{margin:0;font-size:3.6rem;font-weight:700}
+.feature-info .sub{margin-top:.5rem;color:#fff}
+.feature-info h2{margin:4.8rem 0;color:var(--yellow);font-size:6.4rem}
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:3rem}
+.feature-card{min-height:18.4rem;padding:1.8rem 1rem;border-radius:2.3rem;background:var(--yellow);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink)}
+.feature-card img{width:8.4rem;height:8.4rem;object-fit:contain;margin-bottom:.8rem}
+.feature-card strong{font-size:3rem;line-height:1.35}.feature-card span{font-size:1.8rem;font-weight:400}
+/* 04. 사이즈와 급여 */
+.size-story{padding:5.5rem 0 0;background:var(--yellow)}
+.size-story img{width:86%;margin:0 auto;max-height:57.1rem;object-fit:cover}
+.size-caption{margin-top:0;padding:7.5rem 3rem 7.6rem;background:rgba(26,40,104,.52);color:#fff;font-size:3.2rem;line-height:1.45;font-weight:400}
+/* 05. 제품 영상 / 비주얼 */
+.product-visual{padding:0 2.7rem;background:var(--yellow)}
+.product-visual img{width:100%;height:auto;border-radius:1.8rem}
+/* 06. 노즈워크 */
+.nosework{padding:11.5rem 8rem 8rem;background:var(--yellow);text-align:left}
+.nosework h2{font-size:4.8rem}
+.nosework .sub{margin-top:1.5rem;font-size:1.8rem}
+.steps{display:flex;flex-direction:column;gap:2.3rem;margin-top:8rem}
+.step-head{display:flex;align-items:center;gap:3.2rem}
+.step-num{flex:0 0 11.6rem;height:7.7rem;border-radius:99px;background:var(--navy);color:var(--yellow);display:grid;place-items:center;font-size:4rem;font-weight:900}
+.step strong{font-size:3.6rem;letter-spacing:-.04em}
+.step p{margin-top:1.4rem;font-size:2.4rem;color:var(--muted)}
+/* 07 원료 */
+.ingredients{padding:16rem 8rem 10rem;background:var(--yellow)}
+.ingredients h2{font-size:6rem;line-height:1.25}
+.ingredients img{width:100%;margin:4rem auto 2rem;border-radius:2.4rem;object-fit:cover}
+.ingredients .emphasis{font-size:3rem;font-weight:800;color:var(--navy)}
+/* 08 제품 정보 */
+.spec{padding:9rem 3.5rem;background:var(--navy);color:var(--yellow);text-align:left}
+.spec h2{margin-bottom:4rem;color:var(--yellow);text-align:center}
+.spec-table{width:100%;border-collapse:collapse;font-size:1.7rem;line-height:1.6}
+.spec-table th,.spec-table td{padding:1.8rem 1.2rem;border-top:1px solid rgba(255,211,80,.65);vertical-align:top}
+.spec-table th{width:24%;font-weight:700}
+.spec-table td{font-weight:400}
+.spec .ingredients-list{margin-top:3rem;padding-top:3rem;border-top:1px solid rgba(255,211,80,.65);font-size:1.6rem;line-height:1.7}
+.spec .ingredients-list h3{margin:0 0 1.4rem;font-size:2rem}
+/* 09 신뢰 */
+.trust{padding:20.6rem 6.6rem 7rem;background:var(--yellow)}
+.trust h2{font-size:5.2rem}
+.trust .sub{margin-top:1.8rem}
+.cert-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:.8rem;margin:5.5rem 0 6.6rem}
+.cert-chips span{padding:.8rem 1.5rem;border:1px solid rgba(26,40,104,.22);border-radius:99px;color:var(--navy);font-size:1.4rem;font-weight:700}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem}
+.cert-card{padding:1.4rem;background:#fff;border-radius:1.8rem}
+.cert-card img{width:100%;height:20rem;object-fit:contain;border:1px solid #eee;border-radius:.8rem}
+.cert-card strong{display:block;margin-top:1.2rem;font-size:1.4rem;color:var(--navy)}
+/* 10 주의사항 */
+.notice{padding:14rem 6rem;background:var(--yellow)}
+.notice h2{margin:1.8rem auto 3rem;font-size:5.2rem}
+.notice .step-flow{display:flex;align-items:center;gap:1rem;margin:0 auto 2rem}
+.flow-card{flex:1;min-width:0;padding:2.5rem .8rem;background:#fff;border-radius:2.4rem}
+.flow-icon{width:6.4rem;height:6.4rem;margin:0 auto 1.2rem;border-radius:50%;background:var(--navy);color:var(--yellow);display:grid;place-items:center;font-size:2.5rem;font-weight:800}
+.flow-card small{font-size:1.3rem;color:var(--muted);font-weight:700}
+.flow-card strong{display:block;margin-top:.6rem;font-size:1.8rem}
+.flow-arrow{font-size:2rem;color:var(--navy)}
+.notice-copy{margin:0 auto 8rem;padding:3rem 3.2rem;border-radius:2.4rem;background:rgba(255,255,255,.55);text-align:left}
+.notice-copy h3{margin:0 0 1.2rem;font-size:2.2rem;color:var(--navy)}
+.notice-copy p{font-size:1.7rem;line-height:1.7;color:var(--muted)}
+.caution-list{padding:3rem 3.2rem;border-radius:3.8rem;background:rgba(255,255,255,.44);text-align:left}
+.caution-list li{margin:.6rem 0;font-size:1.7rem;line-height:1.75}
+@media(max-width:600px){
+ html{font-size:52%}.inner{width:calc(100% - 4rem)}
+ .hero{padding:9rem 2rem 0}.hero-copy{margin-bottom:5rem}.hero h1{font-size:clamp(5.2rem,13vw,9.6rem)}.hero h2{font-size:3.5rem}
+ .concern{padding-top:9rem}.concern h2{font-size:4.2rem}.concern .sub{font-size:1.6rem;padding:0 2rem}
+ .concern-cards{gap:.8rem;margin:5rem 2rem 0}.concern-card{min-height:11rem;padding:1rem;border-radius:1.2rem}.concern-card strong{font-size:1.6rem}.concern-card span{font-size:1rem}
+ .concern-photo{height:auto;margin-top:5rem}
+ .feature-info{padding:7rem 2rem 3rem;border-radius:4rem 4rem 0 0}.feature-info h2{font-size:4.4rem}.feature-info h3{font-size:2.6rem}.feature-grid{gap:1rem}.feature-card{min-height:14rem;border-radius:1.5rem}.feature-card img{width:6rem;height:6rem}.feature-card strong{font-size:2rem}.feature-card span{font-size:1.3rem}
+ .size-story{padding-top:3rem}.size-caption{padding:4rem 2rem;font-size:2.2rem}
+ .nosework{padding:7rem 2.5rem}.nosework h2{font-size:3.6rem}.step-head{gap:1.5rem}.step-num{flex-basis:7rem;height:5rem;font-size:2.8rem}.step strong{font-size:2.4rem}.step p{font-size:1.7rem}
+ .ingredients{padding:9rem 2.5rem}.ingredients h2{font-size:4rem}.ingredients .emphasis{font-size:2.2rem}
+ .spec{padding:6rem 2rem}.spec-table{font-size:1.4rem}.spec-table th{width:28%}
+ .trust{padding:10rem 2rem 5rem}.trust h2{font-size:4rem}.cert-grid{gap:.8rem}.cert-card{padding:.8rem}.cert-card img{height:12rem}.cert-card strong{font-size:1.1rem}
+ .notice{padding:8rem 2rem}.notice h2{font-size:4rem}.notice .step-flow{gap:.4rem}.flow-card{padding:1.8rem .3rem}.flow-icon{width:4.5rem;height:4.5rem}.flow-card strong{font-size:1.35rem}.flow-arrow{font-size:1.4rem}.notice-copy,.caution-list{padding:2rem}.notice-copy p,.caution-list li{font-size:1.4rem}
+}
+</style>
+</head>
+<body>
+<div id="wrap">
+<section class="hero" aria-labelledby="product-title">
+  <div class="hero-copy">
+    <h2>한 통 가득, 넉넉한 간식 시간</h2>
+    <p class="sub">쫄깃한 소프트 타입 저키 · 노즈워크에도 활용하는 1kg 대용량 간식</p>
+    <h1 id="product-title">MIXED<br>TREAT JERKY<br>ALL-IN-ONE</h1>
+  </div>
+  <img class="hero-photo" src="img/Rectangle.png" alt="패스룸 믹스드 트릿 저키 제품 이미지">
+</section>
+<section class="concern">
+  <div class="inner">
+    <h2>매일 먹는 간식,<br>무엇을 확인해야 할까요?</h2>
+    <p class="sub">원료와 식감, 보관 방법까지 구매 전에 확인할 정보를 먼저 살펴보세요.</p>
+    <div class="concern-cards">
+      <div class="concern-card"><strong>원재료</strong><span>어떤 원료로 만들었는지 확인하고 싶어요</span></div>
+      <div class="concern-card"><strong>식감</strong><span>우리 아이가 먹기 좋은 식감인지 궁금해요</span></div>
+      <div class="concern-card"><strong>보관</strong><span>대용량 간식을 어떻게 보관할지 고민돼요</span></div>
+    </div>
+  </div>
+  <img class="concern-photo" src="img/img3.png" alt="반려동물과 간식 관련 이미지">
+</section>
+<section class="feature">
+  <img class="feature-photo" src="img/img2.png" alt="믹스드 트릿 저키 제품 핵심 이미지">
+  <div class="feature-info">
+    <h3>부드럽게 즐기는 쫄깃한 한입</h3>
+    <p class="sub">소프트 타입의 육류 트릿으로 즐거운 간식 시간을 준비하세요.</p>
+    <h2>믹스드 트릿 저키를<br>부담없이 급여해보세요!</h2>
+    <div class="feature-grid">
+      <div class="feature-card"><img src="img/Rectangle (1).png" alt=""><strong>SOFT TYPE</strong><span>쫄깃한 소프트 타입</span></div>
+      <div class="feature-card"><img src="img/Rectangle (2).png" alt=""><strong>1 kg</strong><span>넉넉하게 즐기는 대용량</span></div>
+      <div class="feature-card"><img src="img/Rectangle (3).png" alt=""><strong>NOSE WORK</strong><span>노즈워크에 활용 가능</span></div>
+      <div class="feature-card"><img src="img/Rectangle (4).png" alt=""><strong>FRESH CHICKEN</strong><span>신선한 닭고기 사용</span></div>
+    </div>
+  </div>
+</section>
+<section class="size-story">
+  <img src="img/img4.png" alt="제품 크기와 형태를 보여주는 이미지">
+  <p class="size-caption">작은 사이즈의 저칼로리 간식으로,<br>작은 강아지부터 노령견까지<br>훈련과 놀이에 사용해도 부담이 없어요!</p>
+</section>
+<section class="product-visual">
+  <img src="img/Rectangle (5).png" alt="믹스드 트릿 저키 제품 상세 이미지">
+</section>
+<section class="nosework">
+  <h2>간식시간을 놀이처럼,<br>노즈워크로</h2>
+  <p class="sub">노즈워크 매트에 믹스드 트릿 저키를 숨겨 찾아 먹는 재미를 더해보세요.</p>
+  <div class="steps">
+    <div class="step"><div class="step-head"><span class="step-num">01</span><strong>믹스드 트릿 저키를 준비해 주세요</strong></div><p>소량의 간식을 준비합니다.</p></div>
+    <div class="step"><div class="step-head"><span class="step-num">02</span><strong>매트에 숨겨 주세요</strong></div><p>노즈워크 매트 곳곳에 배치합니다.</p></div>
+    <div class="step"><div class="step-head"><span class="step-num">03</span><strong>찾아 먹도록 해주세요</strong></div><p>반려견이 냄새를 맡고 찾도록 도와주세요.</p></div>
+  </div>
+</section>
+<section class="ingredients">
+  <h2>원재료부터 영양까지<br>꼼꼼하게</h2>
+  <img src="img/image 26.png" alt="제품 원재료와 제조 관련 이미지">
+  <p class="emphasis">육분 함유량 0% · 신선한 닭고기 사용</p>
+</section>
+<section class="spec">
+  <h2>PRODUCT INFORMATION</h2>
+  <table class="spec-table">
+    <tbody>
+      <tr><th>제품명</th><td>페스룸 믹스드 트릿 저키 올인원</td></tr>
+      <tr><th>성분등록번호</th><td>제55VZN0315호</td></tr>
+      <tr><th>사료의 종류</th><td>배합사료 / 그 밖의 동물·어류용·애완용 동물</td></tr>
+      <tr><th>사료의 명칭</th><td>애완견·고양이용</td></tr>
+      <tr><th>사료의 형태</th><td>스틱</td></tr>
+      <tr><th>사료의 용도</th><td>생후 3개월령 이후</td></tr>
+      <tr><th>실제 중량</th><td>1kg</td></tr>
+      <tr><th>유통기한</th><td>제조일로부터 18개월</td></tr>
+      <tr><th>제조원</th><td>(주)펫원</td></tr>
+      <tr><th>판매원</th><td>(주)비엠스마일</td></tr>
+      <tr><th>고객상담실</th><td>1644-9603</td></tr>
+      <tr><th>원산지</th><td>Made in Korea</td></tr>
+    </tbody>
+  </table>
+  <div class="ingredients-list">
+    <h3>사용한 원료의 명칭</h3>
+    <p><b>[소고기]</b> 닭고기, 옥수수전분, 글리세린, 글루텐, 분리대두단백, 정제수, 소고기 등</p>
+    <p><b>[연어]</b> 닭고기, 옥수수전분, 글리세린, 글루텐, 분리대두단백, 정제수, 연어 등</p>
+    <p><b>[고구마]</b> 닭고기, 옥수수전분, 글리세린, 글루텐, 분리대두단백, 정제수, 고구마페이스트 등</p>
+    <p><b>[야채]</b> 닭고기, 옥수수전분, 글리세린, 글루텐, 분리대두단백, 정제수, 브로콜리 등</p>
+    <p>※ 상세 원재료 및 배합비율은 제품 패키지 표기를 확인해 주세요.</p>
+  </div>
+</section>
+<section class="trust">
+  <span class="eyebrow">TRUST &amp; SAFETY</span>
+  <h2>제품을 믿고 선택할 수 있도록</h2>
+  <p class="sub">원료부터 제조까지 철저히 관리된 품질 정보를 확인해 보세요.</p>
+  <div class="cert-chips"><span>HACCP</span><span>ISO 품질경영</span><span>ISO 식품안전</span><span>SQF</span><span>FDA</span><span>EU</span></div>
+  <div class="cert-grid">
+    <div class="cert-card"><img src="img/Rectangle.png" alt="HACCP 인증 자료"><strong>HACCP 인증서</strong></div>
+    <div class="cert-card"><img src="img/Rectangle (1).png" alt="ISO 품질경영 인증 자료"><strong>ISO 품질경영 인증서</strong></div>
+    <div class="cert-card"><img src="img/Rectangle (2).png" alt="ISO 식품안전 인증 자료"><strong>ISO 식품안전 인증서</strong></div>
+    <div class="cert-card"><img src="img/Rectangle (3).png" alt="SQF 인증 자료"><strong>SQF 인증서</strong></div>
+    <div class="cert-card"><img src="img/Rectangle (4).png" alt="FDA 인증 자료"><strong>FDA 인증서</strong></div>
+    <div class="cert-card"><img src="img/Rectangle (5).png" alt="EU 인증 자료"><strong>EU 인증서</strong></div>
+  </div>
+</section>
+<section class="notice">
+  <span class="eyebrow">NOTICE</span>
+  <h2>새로운 간식은<br>소량부터 천천히</h2>
+  <div class="step-flow">
+    <div class="flow-card"><div class="flow-icon">01</div><small>STEP 01</small><strong>소량 급여</strong></div>
+    <span class="flow-arrow">›</span>
+    <div class="flow-card"><div class="flow-icon">02</div><small>STEP 02</small><strong>테스트·적응 기간</strong></div>
+    <span class="flow-arrow">›</span>
+    <div class="flow-card"><div class="flow-icon">03</div><small>STEP 03</small><strong>급여량 늘리기</strong></div>
+  </div>
+  <div class="notice-copy"><h3>왜 천천히 바꿔야 할까요?</h3><p>새로운 식품은 반려동물의 상태를 살피며 소량부터 급여해 주세요. 특정 원료에 민감할 수 있으므로 처음 급여할 때는 반응을 확인하는 것이 좋습니다.</p></div>
+  <span class="eyebrow">CAUTION</span>
+  <h2>급여 전<br>꼭 확인해 주세요</h2>
+  <ul class="caution-list">
+    <li>생후 3개월 미만의 어린 반려동물에게 급여하지 마십시오.</li>
+    <li>습기가 많은 곳이나 직사광선을 피해 건조하고 서늘한 장소에 보관하십시오.</li>
+    <li>개봉 후 가급적 빠른 시일 내 급여하고, 남은 제품은 밀폐하여 냉장 보관하십시오.</li>
+    <li>반려동물의 크기와 운동량에 따라 급여량을 조절해 주십시오.</li>
+    <li>반려동물 전용 간식이므로 주식으로 급여하지 마십시오.</li>
+    <li>알레르기가 있는 경우 원재료를 확인한 후 급여하십시오.</li>
+    <li>이상 반응이 지속되면 급여를 중지하고 수의사와 상담하십시오.</li>
+    <li>제품에 포함된 탈산소제를 반려동물이 먹지 않도록 주의하십시오.</li>
+  </ul>
+</section>
+</div>
+</body>
+</html>
