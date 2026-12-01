@@ -15,26 +15,26 @@ body{margin:0;background:#fff;color:var(--text);font-family:Pretendard,Arial,san
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 .frame{width:100%;overflow:hidden}
-.inner{width:min(1440px,calc(100% - 12vw));margin:0 auto}
+.inner{width:min(1240px,calc(100% - 12vw));margin:0 auto}
 .hero{height:min(100vh,1080px);min-height:650px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
 .hero-hello{position:relative;font-size:clamp(110px,14vw,200px);line-height:.9;font-weight:900;letter-spacing:-.075em;color:var(--purple);margin:0}
 .hero-hello:before{content:"Hello!";position:absolute;z-index:-1;left:-.2em;top:-.13em;color:rgba(113,70,141,.08)}
 .hero-title{font-size:clamp(52px,8.2vw,128px);line-height:1.1;font-weight:650;letter-spacing:-.055em;margin:8px 0 0}
 .profile{min-height:1080px;padding:110px 0 100px}
-.profile-grid{display:grid;grid-template-columns:461px minmax(0,1fr);gap:7.6%;align-items:start}
+.profile-grid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:6%;align-items:start;max-width:1180px}
 .profile-photo{height:592px;background:linear-gradient(145deg,#f6f3f7,#e9e4ed);display:flex;align-items:center;justify-content:center;overflow:hidden}.profile-photo img{width:100%;height:100%;object-fit:cover}
 .profile-name{margin:28px 0 30px;font-size:48px;font-weight:600;letter-spacing:-.06em}
 .profile-name span{font-size:24px;font-weight:300;letter-spacing:0;margin-left:8px}
 .profile-meta{font-size:24px;line-height:1.45;font-weight:350}
 .mail-icon{width:30px;height:24px;object-fit:contain;margin-top:22px}
 .email{font-size:22px;margin-top:8px}
-.profile-copy{padding-top:8px}
+.profile-copy{padding-top:8px;text-align:center}
 .profile-copy h2{font-size:clamp(32px,2.5vw,48px);line-height:1.18;letter-spacing:-.055em;margin:0;font-weight:750}
 .profile-copy h2 em{font-style:normal;color:var(--purple)}
 .profile-desc{font-size:24px;line-height:1.35;font-weight:300;margin:12px 0 95px}
-.profile-details{display:grid;grid-template-columns:160px 1fr 1.5fr;gap:clamp(28px,4.4vw,85px);align-items:start}
+.profile-details{display:grid;grid-template-columns:150px 1fr 1.4fr;gap:clamp(22px,3vw,52px);align-items:start;text-align:left}
 .detail{min-height:480px}
-.detail+.detail{border-left:1px solid #777;padding-left:clamp(25px,4.3vw,85px)}
+.detail+.detail{border-left:1px solid #777;padding-left:clamp(20px,3vw,52px)}
 .detail h3{font-size:40px;font-weight:500;margin:0 0 30px;letter-spacing:-.04em;white-space:nowrap}
 .interests{display:flex;flex-direction:column;align-items:center;gap:22px}
 .interest{display:flex;flex-direction:column;align-items:center;font-size:16px;font-weight:300}
@@ -43,7 +43,7 @@ img{display:block;max-width:100%}
 .software-list{display:grid;gap:13px}
 .software{display:grid;grid-template-columns:46px minmax(0,1fr);gap:15px;align-items:start}
 .software-icon{width:46px;height:46px;border-radius:9px;background:#222;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;overflow:hidden}.software-icon img{width:100%;height:100%;object-fit:contain}
-.software-icon.ps,.software-icon.ai,.software-icon.id,.software-icon.fig{background:transparent}
+.software-icon.ps,.software-icon.ai,.software-icon.id,.software-icon.fig,.software-icon.github,.software-icon.html{background:transparent}
 .skill-content{min-width:0}
 .dots{display:flex;gap:10px;flex-wrap:nowrap;margin:0 0 5px}
 .dots i{width:15px;height:15px;border-radius:50%;background:#111;display:block;flex:none}
@@ -53,11 +53,11 @@ img{display:block;max-width:100%}
 .section-ribbon{display:inline-flex;align-items:center;background:rgba(153,0,255,.25);padding:0 24px 0 13px;position:relative;margin:0 0 160px}
 .section-ribbon:after{content:"";position:absolute;right:0;top:0;width:28px;height:100%;background:rgba(153,0,255,.39)}
 .section-ribbon h2{font-size:clamp(42px,4.7vw,90px);line-height:1.3;margin:0;font-weight:750;letter-spacing:-.05em}
-.timeline{position:relative;display:grid;gap:100px;padding-left:160px}
-.timeline:before{content:"";position:absolute;left:33px;top:24px;bottom:25px;width:1px;background:#a85be1}
+.timeline{position:relative;display:grid;gap:76px;padding-left:120px;max-width:1040px;margin:0 auto}
+.timeline:before{content:"";position:absolute;left:25px;top:24px;bottom:25px;width:1px;background:#a85be1}
 .timeline-item{position:relative}
-.timeline-item:before{content:"";position:absolute;left:-160px;top:0;width:65px;height:65px;border-radius:50%;background:rgba(113,70,141,.22);box-shadow:inset 0 0 0 17px rgba(113,70,141,.14)}
-.timeline-item:after{content:"";position:absolute;left:-143px;top:17px;width:31px;height:31px;border-radius:50%;background:#9872ad}
+.timeline-item:before{content:"";position:absolute;left:-120px;top:0;width:52px;height:52px;border-radius:50%;background:rgba(113,70,141,.22);box-shadow:inset 0 0 0 14px rgba(113,70,141,.14)}
+.timeline-item:after{content:"";position:absolute;left:-106px;top:13px;width:26px;height:26px;border-radius:50%;background:#9872ad}
 .timeline-item h3{font-size:clamp(24px,2.5vw,48px);line-height:1.3;font-weight:550;margin:0 0 28px;letter-spacing:-.035em}
 .timeline-item p{font-size:clamp(19px,2.1vw,40px);line-height:1.32;color:#471f61;margin:0;font-weight:400}
 .works{padding:120px 0 130px;background:linear-gradient(180deg,#fff 0%,#fff 78%,#f3eaf7 100%)}
@@ -129,8 +129,8 @@ footer{padding:24px 5%;display:flex;justify-content:space-between;border-top:1px
       <div class="software"><b class="software-icon ai"><img src="portfolio/img/ai.png" alt="Illustrator"></b><div class="skill-content"><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></div><p>패스파인더, 벡터 드로잉, 로고 제작, 패스 편집, 타이포그래피, 패턴제작 기능 활용</p></div></div>
       <div class="software"><b class="software-icon id"><img src="portfolio/img/id.png" alt="InDesign"></b><div class="skill-content"><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div><p>페이지 편집, 마스터 페이지, 그리드 설정, 문단 스타일, 문자 스타일, 텍스트 흐름, 이미지 배치 기능 활용</p></div></div>
       <div class="software"><b class="software-icon fig"><img src="portfolio/img/pg.png" alt="Figma"></b><div class="skill-content"><div class="dots"><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div><p>오토레이아웃, 컴포넌트, 프로토타입 기능 활용</p></div></div>
-      <div class="software"><b class="software-icon"><img src="portfolio/img/github.png" alt="GitHub"></b><div class="skill-content"><div class="dots"><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div><p>코드작성, 깃허브 페이지 배포</p></div></div>
-      <div class="software"><b class="software-icon"><img src="portfolio/img/html.png" alt="HTML"></b><div class="skill-content"><div class="dots"><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div><p>반응형 웹사이트 퍼블리싱, swiper 플러그인 사용</p></div></div>
+      <div class="software"><b class="software-icon github"><img src="portfolio/img/github.png" alt="GitHub"></b><div class="skill-content"><div class="dots"><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div><p>코드작성, 깃허브 페이지 배포</p></div></div>
+      <div class="software"><b class="software-icon html"><img src="portfolio/img/html.png" alt="HTML"></b><div class="skill-content"><div class="dots"><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div><p>반응형 웹사이트 퍼블리싱, swiper 플러그인 사용</p></div></div>
      </div>
     </section>
    </div>
