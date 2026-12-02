@@ -90,6 +90,10 @@ footer{padding:24px 5%;display:flex;justify-content:space-between;border-top:1px
 /* Scroll reveal: reveal individual content from top to bottom */
 html.js .scroll-reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.65,.3,1),transform .7s cubic-bezier(.2,.65,.3,1);will-change:opacity,transform}
 html.js .scroll-reveal.is-visible{opacity:1;transform:translateY(0)}
+/* Thanks: reveal the two lines slowly, with a pause between them */
+html.js .thanks h2 .thanks-first,
+html.js .thanks h2 .thanks-rest{transition-duration:1.25s}
+html.js .thanks h2 .thanks-rest{transition-delay:2s!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -169,14 +173,14 @@ html.js .scroll-reveal.is-visible{opacity:1;transform:translateY(0)}
  </div>
 </section>
 
-<section class="thanks frame" id="contact"><h2><span>Thanks</span>for watching!</h2></section>
+<section class="thanks frame" id="contact"><h2><span class="thanks-first">Thanks</span><span class="thanks-rest">for watching!</span></h2></section>
 </main>
 <footer><span>MINJIN KIM © 2026</span><span>PORTFOLIO</span></footer>
 
 <script>
 document.documentElement.classList.add('js');
 const revealTargets = document.querySelectorAll(
-  '.hero-hello, .hero-title, .profile-left > *, .profile-copy > *, .profile-details > *, .detail, .interest, .section-ribbon, .timeline-item, .works-title, .work-visual, .work-row > *, .work-description, .thanks h2, footer > span'
+  '.hero-hello, .hero-title, .profile-left > *, .profile-copy > *, .profile-details > *, .detail, .interest, .section-ribbon, .timeline-item, .works-title, .work-visual, .work-row > *, .work-description, .thanks h2 span, footer > span'
 );
 if ('IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
