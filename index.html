@@ -39,7 +39,7 @@ img{display:block;max-width:100%}
 .interests{display:flex;flex-direction:column;align-items:center;gap:22px}.cert-list{text-align:left}.software-list{max-width:none;margin:0;text-align:left}
 .interest{display:flex;flex-direction:column;align-items:center;font-size:16px;font-weight:300}
 .interest-icon{height:63px;width:63px;display:grid;place-items:center}.interest-icon img{width:100%;height:100%;object-fit:contain}
-.cert-list{font-size:24px;line-height:1.95;font-weight:300}
+.cert-list{font-size:24px;line-height:1.45;font-weight:300;display:flex;flex-direction:column;gap:12px}.cert-item{display:flex;flex-direction:column;gap:2px}.cert-date{font-size:14px;line-height:1.4;font-weight:300}
 .software-list{display:grid;gap:13px}
 .software{display:grid;grid-template-columns:46px minmax(0,1fr);gap:15px;align-items:start}
 .software-icon{width:46px;height:46px;border-radius:9px;background:#222;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;overflow:hidden}.software-icon img{width:100%;height:100%;object-fit:contain}
@@ -139,7 +139,12 @@ html.js .thanks h2 .thanks-rest{transition-delay:.65s!important}
     </section>
     <section class="detail">
      <h3>Certifications</h3>
-     <div class="cert-list">GTQ 포토샵 1급<br>GTQ 일러스트레이터 1급<br>GTQ 인디자인 1급<br>컴퓨터그래픽기능사</div>
+     <div class="cert-list">
+      <div class="cert-item">GTQ 포토샵 1급<span class="cert-date">2022.01.14</span></div>
+      <div class="cert-item">GTQ 일러스트레이터 1급<span class="cert-date">2022.04.15</span></div>
+      <div class="cert-item">GTQ 인디자인 1급<span class="cert-date">2023.06.16</span></div>
+      <div class="cert-item">컴퓨터그래픽기능사<span class="cert-date">2026.07.16</span></div>
+     </div>
     </section>
     <section class="detail">
      <h3>Soft ware</h3>
