@@ -87,15 +87,9 @@ footer{padding:24px 5%;display:flex;justify-content:space-between;border-top:1px
  .thanks{min-height:520px}.thanks h2{font-size:clamp(48px,12vw,76px)}footer{font-size:10px;gap:12px}
 }
 
-/* Scroll reveal */
-html.js .scroll-reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.65,.3,1),transform .8s cubic-bezier(.2,.65,.3,1);will-change:opacity,transform}
+/* Scroll reveal: reveal individual content from top to bottom */
+html.js .scroll-reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.65,.3,1),transform .7s cubic-bezier(.2,.65,.3,1);will-change:opacity,transform}
 html.js .scroll-reveal.is-visible{opacity:1;transform:translateY(0)}
-html.js .timeline-item.scroll-reveal:nth-child(2){transition-delay:.08s}
-html.js .timeline-item.scroll-reveal:nth-child(3){transition-delay:.16s}
-html.js .timeline-item.scroll-reveal:nth-child(4){transition-delay:.24s}
-html.js .timeline-item.scroll-reveal:nth-child(5){transition-delay:.32s}
-@media(prefers-reduced-motion:reduce){html.js .scroll-reveal{opacity:1;transform:none;transition:none}}
-
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -182,17 +176,19 @@ html.js .timeline-item.scroll-reveal:nth-child(5){transition-delay:.32s}
 <script>
 document.documentElement.classList.add('js');
 const revealTargets = document.querySelectorAll(
-  '.profile-grid, .section-ribbon, .timeline-item, .works-title, .work-visual, .work-row, .work-description, .thanks h2, footer'
+  '.hero-hello, .hero-title, .profile-left > *, .profile-copy > *, .profile-details > *, .detail, .interest, .section-ribbon, .timeline-item, .works-title, .work-visual, .work-row > *, .work-description, .thanks h2, footer > span'
 );
 if ('IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
+    const visibleEntries = entries
+      .filter(entry => entry.isIntersecting)
+      .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+    visibleEntries.forEach((entry, index) => {
+      entry.target.style.transitionDelay = (index * 110) + 'ms';
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
 
   revealTargets.forEach(target => {
     target.classList.add('scroll-reveal');
