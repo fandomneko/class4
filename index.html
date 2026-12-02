@@ -184,15 +184,20 @@ const revealTargets = document.querySelectorAll(
   '.hero-hello, .hero-title, .profile-left > *, .profile-copy > *, .profile-details > *, .detail, .interest, .section-ribbon, .timeline-item, .works-title, .work-visual, .work-row > *, .work-description, .thanks h2 span, footer > span'
 );
 if ('IntersectionObserver' in window) {
-  const revealObserver = new IntersectionObserver((entries, observer) => {
+  const revealObserver = new IntersectionObserver((entries) => {
     const visibleEntries = entries
       .filter(entry => entry.isIntersecting)
       .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
     visibleEntries.forEach((entry, index) => {
       entry.target.style.transitionDelay = (index * 110) + 'ms';
       entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
     });
+    entries
+      .filter(entry => !entry.isIntersecting)
+      .forEach(entry => {
+        entry.target.classList.remove('is-visible');
+        entry.target.style.transitionDelay = '0ms';
+      });
   }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
 
   revealTargets.forEach(target => {
