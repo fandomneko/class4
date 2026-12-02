@@ -56,6 +56,7 @@ img{display:block;max-width:100%}
 .timeline{position:relative;display:grid;gap:68px;padding-left:110px;max-width:1000px;margin:0 auto}
 .timeline:before{content:"";position:absolute;left:23px;top:24px;bottom:25px;width:1px;background:#a85be1}
 .timeline-item{position:relative}
+.timeline-line-mask{position:absolute;left:-87px;top:48px;bottom:0;width:2px;background:linear-gradient(180deg,#fff,#f5edf9);pointer-events:none}
 .timeline-item:before{content:"";position:absolute;left:-110px;top:0;width:48px;height:48px;border-radius:50%;background:rgba(113,70,141,.22);box-shadow:inset 0 0 0 14px rgba(113,70,141,.14)}
 .timeline-item:after{content:"";position:absolute;left:-98px;top:12px;width:24px;height:24px;border-radius:50%;background:#9872ad}
 .timeline-item h3{font-size:clamp(22px,2.3vw,44px);line-height:1.3;font-weight:550;margin:0 0 25px;letter-spacing:-.035em}
@@ -76,13 +77,13 @@ img{display:block;max-width:100%}
 footer{padding:24px 5%;display:flex;justify-content:space-between;border-top:1px solid #ddd;font-size:13px;letter-spacing:.06em}
 @media(max-width:1100px){
  .profile{padding:70px 0}.profile .inner{width:calc(100% - 8vw)}.profile-grid{grid-template-columns:320px minmax(0,1fr);column-gap:5%}.profile-left{max-width:320px}.profile-photo{height:420px}.profile-details{grid-template-columns:1fr 1.2fr;gap:25px;width:100%;margin-left:0}.detail:last-child{grid-column:1/-1;border-left:0;border-top:1px solid #777;padding:30px 0 0}.detail+.detail:before{display:none}.detail{min-height:0}.profile-desc{margin-bottom:55px}.detail h3{font-size:30px}
- .ai-section{min-height:0}.timeline{gap:68px;padding-left:100px}.timeline:before{left:22px}.timeline-item:before{left:-100px;width:46px;height:46px}.timeline-item:after{left:-88px;top:12px;width:22px;height:22px}
+ .ai-section{min-height:0}.timeline-line-mask{left:-78px;top:46px}.timeline{gap:68px;padding-left:100px}.timeline:before{left:22px}.timeline-item:before{left:-100px;width:46px;height:46px}.timeline-item:after{left:-88px;top:12px;width:22px;height:22px}
 }
 @media(max-width:650px){
  .inner{width:calc(100% - 40px)}.profile .inner{width:calc(100% - 40px)}.profile-grid{grid-template-columns:1fr;gap:45px;justify-items:center}.profile-left{max-width:420px;text-align:center}.profile-copy{padding-top:0;text-align:center}.profile-details{grid-template-columns:1fr 1fr;gap:22px;width:100%;margin:0;text-align:left}.detail+.detail:before{display:none}.detail+.detail{padding-left:20px}.detail:last-child{grid-column:1/-1;border-top:1px solid #777;padding:26px 0 0}.profile-desc{margin:16px 0 45px}.hero{min-height:560px;height:90svh}.hero-hello{font-size:clamp(88px,19vw,130px)}.hero-title{font-size:clamp(43px,9vw,65px)}
  .profile{padding:60px 0}.profile-grid{grid-template-columns:1fr;gap:45px}.profile-photo{height:auto;aspect-ratio:461/592;max-height:520px}.profile-name{font-size:38px;margin:20px 0}.profile-name span{font-size:19px}.profile-meta{font-size:19px}.email{font-size:18px}
  .profile-copy h2{font-size:30px}.profile-desc{font-size:17px;line-height:1.6;margin:16px 0 45px}.profile-details{grid-template-columns:1fr 1fr;gap:22px}.detail+.detail{padding-left:20px}.detail h3{font-size:22px;white-space:normal;margin-bottom:22px}.interests{display:grid;grid-template-columns:1fr 1fr;gap:20px}.interest-icon{width:50px;height:50px}.cert-list{font-size:16px;line-height:2}.detail:last-child{grid-column:1/-1;padding-top:26px}.software-list{gap:14px}.software{grid-template-columns:40px 1fr;gap:10px}.software-icon{width:40px;height:40px}.dots{gap:6px}.dots i{width:10px;height:10px}.skill-content p{font-size:12px}
- .ai-section{padding:75px 0 100px}.section-ribbon{margin-bottom:85px}.section-ribbon h2{font-size:38px}.timeline{padding-left:55px;gap:55px}.timeline:before{left:12px}.timeline-item:before{left:-55px;width:26px;height:26px;box-shadow:inset 0 0 0 7px rgba(113,70,141,.14)}.timeline-item:after{left:-48px;top:7px;width:12px;height:12px}.timeline-item h3{font-size:20px;margin-bottom:12px}.timeline-item p{font-size:16px;line-height:1.55}
+ .ai-section{padding:75px 0 100px}.timeline-line-mask{left:-43px;top:26px}.section-ribbon{margin-bottom:85px}.section-ribbon h2{font-size:38px}.timeline{padding-left:55px;gap:55px}.timeline:before{left:12px}.timeline-item:before{left:-55px;width:26px;height:26px;box-shadow:inset 0 0 0 7px rgba(113,70,141,.14)}.timeline-item:after{left:-48px;top:7px;width:12px;height:12px}.timeline-item h3{font-size:20px;margin-bottom:12px}.timeline-item p{font-size:16px;line-height:1.55}
  .works{padding:75px 0}.works-title{margin-bottom:55px}.work-visual{border-radius:12px;aspect-ratio:1.25/1}.work-row{padding:22px 4px;align-items:flex-start}.work-row h3{font-size:19px;line-height:1.4}.work-link{width:112px;height:44px;font-size:16px;gap:8px;border-radius:12px}.work-description{font-size:14px;line-height:1.8;margin:42px auto 70px}.work-visual.second{aspect-ratio:1.15/1}
  .thanks{min-height:520px}.thanks h2{font-size:clamp(56px,14vw,88px)}footer{font-size:10px;gap:12px}
 }
@@ -156,7 +157,7 @@ html.js .thanks h2 .thanks-rest{transition-delay:1s!important}
    <article class="timeline-item"><h3>이미지의 위치, 크기, 비율 및 배경 효과 조정</h3><p>AI를 활용해 페이지별 콘텐츠에 어울리는 이미지를 적용하고, 이미지의 위치와 크기,<br>비율 및 그라데이션·오버레이 효과를 조정해 전체적인 화면 구성을 개선했습니다.</p></article>
    <article class="timeline-item"><h3>작업 중 발생한 코드 및 레이아웃 오류 수정</h3><p>AI를 활용해 작업 중 발생한 이미지 미적용, 링크 연결 오류, 레이아웃 틀어짐 등의<br>원인을 확인하고 코드를 수정해 문제를 해결했습니다.</p></article>
    <article class="timeline-item"><h3>수정 결과를 직접 확인하고 문제점 발견 시 수정 요청</h3><p>구현된 웹페이지와 상세페이지를 직접 확인하며 이미지 배치, 콘텐츠 간격,<br>반응형 구성 및 인터랙션의 문제점을 발견하고 필요한 수정 사항을 전달했습니다.</p></article>
-   <article class="timeline-item"><h3>요구사항을 구체적으로 전달하고 결과물을 반복적으로 검토 및 개선</h3><p>원하는 디자인과 기능을 구체적인 조건으로 전달하고, 수정된 결과물을 반복적으로<br>확인하며 의도한 방향과 차이가 있는 부분을 추가로 개선했습니다.</p></article>
+   <article class="timeline-item"><h3>요구사항을 구체적으로 전달하고 결과물을 반복적으로 검토 및 개선</h3><p>원하는 디자인과 기능을 구체적인 조건으로 전달하고, 수정된 결과물을 반복적으로<br>확인하며 의도한 방향과 차이가 있는 부분을 추가로 개선했습니다.</p><span class="timeline-line-mask" aria-hidden="true"></span></article>
   </div>
  </div>
 </section>
